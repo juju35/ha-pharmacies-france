@@ -8,7 +8,7 @@ from homeassistant.config_entries import SOURCE_USER
 from homeassistant.data_entry_flow import FlowResultType
 
 from custom_components.pharmacies_france.const import DOMAIN
-from custom_components.pharmacies_france.data import PARIS, DirectoryError, describe, nearby, query
+from custom_components.pharmacies_france.data import PARIS, WFS, DirectoryError, describe, directory, nearby, query
 from custom_components.pharmacies_france.diagnostics import async_get_config_entry_diagnostics
 
 
@@ -67,3 +67,15 @@ async def test_town(hass):
         directory.assert_called_once()
         assert "Brest" not in str(await async_get_config_entry_diagnostics(hass, entry))
         assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_directory_address(hass, aioclient_mock):
+    """MagOSM redirects the address without its trailing slash, and redirects are refused."""
+    place = {"lon": -1.68, "lat": 48.11, "radius": 2}
+    assert WFS.endswith("/wfs/")
+    aioclient_mock.get(WFS, json={"features": []})
+    assert await directory(hass, place) == []
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(WFS, status=302)
+    with pytest.raises(DirectoryError, match="HTTP 302"):
+        await directory(hass, place)
