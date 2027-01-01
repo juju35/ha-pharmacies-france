@@ -12,7 +12,7 @@ article{container-type:inline-size;box-shadow:none;background:transparent}
 ha-card{display:block;overflow:hidden}article{color:inherit}summary{font-weight:550}
 button,summary,a,select{touch-action:manipulation}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.duty .tags{margin-top:4px}.tile,.row{overflow-wrap:anywhere}.row b{min-width:0}b{line-height:1.35}
+.tile,.row{overflow-wrap:anywhere}.row b{min-width:0}b{line-height:1.35}
 @container(max-width:340px){.flex{flex-wrap:wrap}}
 section{max-height:520px;overflow:auto}article{max-height:610px;overflow:auto}details .tags{margin:8px 0}details button{margin:4px 0}.shell{background:transparent}
 ha-card{background:var(--ha-card-background,var(--card-background-color,#fff))}article.shell.dark{background:var(--ha-card-background,var(--card-background-color,#1d2737))}article.shell{padding:0}

@@ -49,8 +49,15 @@ test("the folded mini card keeps the illustrated header, its pill and its ground
  assert.ok(!/ d="(undefined)?"/.test(html));
  assert.ok(draw([{id:"1",name:"Test",km:1,status:null}]).includes("s-idle"));
  assert.ok(draw([{id:"1",name:"Test",km:1,status:null,holiday:true}]).includes("Public holiday · hours not published"));
- assert.ok(!html.includes("3237"));
- assert.ok(draw([{id:"1",name:"Test",km:1,status:"closed"}]).includes("On call: 3237"));
+ const unfold=rows=>{
+  const el=new (types.get("pharmacies-france-card"))();
+  el.setConfig({entity:"sensor.demo"});
+  el.hass={language:"en",states:{"sensor.demo":{state:"open",attributes:{locations:rows}}}};
+  return article.html;
+ };
+ const above=html=>{assert.equal(html.split("pharmacie-de-garde.ameli.fr").length,2);return html.indexOf("pharmacie-de-garde.ameli.fr")<html.indexOf("<details")};
+ assert.ok(above(unfold([{id:"1",name:"Test",km:1,status:"closed"}])));
+ assert.ok(!above(unfold([{id:"1",name:"Test",km:1,status:"open"}])));
  const gone=draw([],{},{});
  for(const part of ["s-alert","Entity not found","sensor.demo"])assert.ok(gone.includes(part),part);
  assert.ok(!draw([],{illustration:false}).includes('class="scene"'));
