@@ -15,7 +15,8 @@ from opening_hours import OpeningHours, ParserError
 PARIS = ZoneInfo("Europe/Paris")
 SOURCE = "https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans-openstreetmap"
 OPTIONS = ["open", "closed"]
-WFS = "https://magosm.magellium.com/geoserver/wfs"
+# The trailing slash matters: without it the server redirects, and redirects are refused below.
+WFS = "https://magosm.magellium.com/geoserver/wfs/"
 COMMUNES = "https://geo.api.gouv.fr/communes"
 
 
@@ -30,7 +31,7 @@ async def request(hass, url, params, limit=6000000):
             async_get_clientsession(hass).get(url, params=params, allow_redirects=False) as response,
         ):
             if response.status != 200:
-                raise DirectoryError("Directory unavailable")
+                raise DirectoryError(f"Directory unavailable (HTTP {response.status})")
             raw = bytearray()
             async for chunk in response.content.iter_chunked(65536):
                 raw.extend(chunk)
