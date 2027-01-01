@@ -1,4 +1,6 @@
 const SOURCE="https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans-openstreetmap";
+// The national on-call service: a paid number, and a free website.
+const DUTY={phone:"3237",price:0.35,url:"https://www.3237.fr"};
 const link=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 class PharmacyCard extends Shell{
  static getStubConfig(h){
@@ -57,6 +59,10 @@ class PharmacyCard extends Shell{
   <div class="service">${esc(services.join(' · '))}</div><div class="tags">${links.join(' · ')}</div>
   <button data-favourite="${esc(r.id)}" aria-pressed="${fav}">${fav?'★':'☆'} ${esc(t.favourite)}</button></details></div>`;
  }
+ duty(t){
+  const price=DUTY.price.toLocaleString(this.h.language,{style:'currency',currency:'EUR'});
+  return `<div class="tile duty"><b>${esc(t.duty)}</b><div class="tags">${link('tel:'+DUTY.phone,DUTY.phone)} (${esc(price)}/min) · ${link(DUTY.url,'3237.fr')}</div></div>`;
+ }
  render(){
   if(!this.h||!this.cfg)return;
   const t=words(this.h,this),entity=this.h.states[this.cfg.entity];
@@ -68,17 +74,19 @@ class PharmacyCard extends Shell{
   // Nothing to say while Home Assistant starts: its entities are not all there yet.
   const missing=!entity&&(this.h.config?.state||'RUNNING')==='RUNNING';
   const now=missing?{state:t.missing,when:'',level:'alert'}:top?this.hours(top,t):{state:t.unknown,when:'',level:'idle'};
+  const none=rows.length>0&&!rows.some(r=>r.status==='open');
   const info={
    title:this.cfg.title||t.title,
-   lines:missing?[this.cfg.entity]:brief&&top?[top.name,this.km(top)]:[entity?.attributes?.friendly_name||t.unknown],
+   lines:missing?[this.cfg.entity]:brief&&top?[top.name,this.km(top),none?`${t.duty_short}: ${DUTY.phone}`:''].filter(Boolean):[entity?.attributes?.friendly_name||t.unknown],
    pill:brief&&now.when?(top.status==='closed'?now.when:`${now.state} · ${now.when}`):now.state,
    level:now.level
   };
   let scene=SCENE;
-  if(!rows.some(r=>r.status==='open'))scene=scene.replaceAll('#1bbb84','#869d99').replaceAll('#b2ffce','#c3d4d0');
+  if(none||!rows.length)scene=scene.replaceAll('#1bbb84','#869d99').replaceAll('#b2ffce','#c3d4d0');
   const head=header(this.cfg,t,info,this.mini,this.expanded,scene);
   const select=['all','open','accessible'].map(k=>`<option value="${k}" ${k===this.filter?'selected':''}>${esc(k==='accessible'?t.access:t[k])}</option>`).join('');
   this.fill(head+(brief?'':`<section><div class="flex"><b>${esc(t.near)} · ${items.length}</b><select aria-label="${esc(t.near)}">${select}</select></div>
+  ${none?this.duty(t):''}
   ${items.map(r=>this.row(r,t)).join('')||`<p>${esc(missing?`${t.missing}: ${this.cfg.entity}`:!entity||entity.state==='unavailable'?t.unknown:t.empty)}</p>`}
   <p><small>${esc(t.note)}</small></p><small>${link(SOURCE,'MagOSM')} · © OpenStreetMap</small></section>`));
  }

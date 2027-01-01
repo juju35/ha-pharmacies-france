@@ -28,5 +28,7 @@
   "empty": "Inga träffar.",
   "holiday": "Helgdag",
   "holiday_hours": "öppettider ej publicerade",
-  "missing": "Entiteten hittades inte"
+  "missing": "Entiteten hittades inte",
+  "duty": "Jourapotek",
+  "duty_short": "Jour"
 }

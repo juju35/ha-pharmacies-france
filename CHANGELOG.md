@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 - 2027-01-01
+
+### Features
+- List the open pharmacies of the whole radius: the twelve nearest ones, and the twelve nearest open ones however far they are. `open_count` counts all those of the radius.
+- When none is open, the cards show the national on-call service: 3237 (paid number) and its free website 3237.fr.
+
 ## 1.1.1 - 2027-01-01
 
 ### Bug fixes

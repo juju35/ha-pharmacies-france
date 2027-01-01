@@ -28,5 +28,7 @@
   "empty": "Geen resultaten.",
   "holiday": "Feestdag",
   "holiday_hours": "openingstijden niet gepubliceerd",
-  "missing": "Entiteit niet gevonden"
+  "missing": "Entiteit niet gevonden",
+  "duty": "Dienstdoende apotheek",
+  "duty_short": "Dienst"
 }

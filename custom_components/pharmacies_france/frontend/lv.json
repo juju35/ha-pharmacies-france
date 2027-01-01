@@ -28,5 +28,7 @@
   "empty": "Nav rezultātu.",
   "holiday": "Svētku diena",
   "holiday_hours": "darba laiks nav publicēts",
-  "missing": "Entītija nav atrasta"
+  "missing": "Entītija nav atrasta",
+  "duty": "Dežūraptieka",
+  "duty_short": "Dežūra"
 }

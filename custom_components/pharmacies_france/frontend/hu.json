@@ -28,5 +28,7 @@
   "empty": "Nincs találat.",
   "holiday": "Ünnepnap",
   "holiday_hours": "nincs közzétett nyitvatartás",
-  "missing": "Az entitás nem található"
+  "missing": "Az entitás nem található",
+  "duty": "Ügyeletes gyógyszertár",
+  "duty_short": "Ügyelet"
 }

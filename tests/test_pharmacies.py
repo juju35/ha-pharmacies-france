@@ -137,3 +137,21 @@ def test_public_holidays(hours, when, status, change):
     assert row["status"] == status
     assert row["holiday"] is (status is None)
     assert (row["next_change"] or "")[:16] == (change or "")
+
+
+def test_open_further_away():
+    """An open pharmacy is listed even behind many closed ones, and the list stays short by day."""
+    now = datetime(2027, 1, 3, 15, tzinfo=PARIS)  # A Sunday.
+    shut, sunday = "Mo-Sa 09:00-19:00", "Mo-Su 09:00-19:00"
+    rows = [{"id": str(i), "hours": shut, "km": i} for i in range(30)]
+    result = describe(rows, now)
+    assert result["status"] == "closed"
+    assert len(result["locations"]) == 12
+    rows[20]["hours"] = sunday
+    result = describe(rows, now)
+    assert result["status"] == "open"
+    assert result["open_count"] == 1
+    assert [row["id"] for row in result["locations"]] == [*map(str, range(12)), "20"]
+    result = describe([dict(row, hours=sunday) for row in rows], now)
+    assert result["open_count"] == 30
+    assert len(result["locations"]) == 12
