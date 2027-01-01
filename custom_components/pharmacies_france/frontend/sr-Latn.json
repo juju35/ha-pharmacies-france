@@ -29,5 +29,8 @@
   "holiday": "Praznik",
   "holiday_hours": "radno vreme nije objavljeno",
   "missing": "Entitet nije pronađen",
-  "duty": "Pronađi dežurnu apoteku"
+  "duty": "Pronađi dežurnu apoteku",
+  "today": "Danas",
+  "always": "Otvoreno 24 sata",
+  "week": "Radno vreme"
 }

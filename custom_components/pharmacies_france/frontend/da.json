@@ -29,5 +29,8 @@
   "holiday": "Helligdag",
   "holiday_hours": "åbningstider ikke oplyst",
   "missing": "Entitet ikke fundet",
-  "duty": "Find et vagtapotek"
+  "duty": "Find et vagtapotek",
+  "today": "I dag",
+  "always": "Døgnåbent",
+  "week": "Åbningstider"
 }

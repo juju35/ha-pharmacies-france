@@ -29,5 +29,8 @@
   "holiday": "Helgdag",
   "holiday_hours": "öppettider ej publicerade",
   "missing": "Entiteten hittades inte",
-  "duty": "Hitta ett jourapotek"
+  "duty": "Hitta ett jourapotek",
+  "today": "I dag",
+  "always": "Öppet dygnet runt",
+  "week": "Öppettider"
 }

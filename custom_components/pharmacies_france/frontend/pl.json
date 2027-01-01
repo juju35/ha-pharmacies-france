@@ -29,5 +29,8 @@
   "holiday": "Święto",
   "holiday_hours": "godziny nieopublikowane",
   "missing": "Nie znaleziono encji",
-  "duty": "Znajdź aptekę dyżurną"
+  "duty": "Znajdź aptekę dyżurną",
+  "today": "Dziś",
+  "always": "Otwarte całą dobę",
+  "week": "Godziny otwarcia"
 }

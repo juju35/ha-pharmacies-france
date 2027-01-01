@@ -55,6 +55,10 @@ test("the folded mini card keeps the illustrated header, its pill and its ground
   el.hass={language:"en",states:{"sensor.demo":{state:"open",attributes:{locations:rows}}}};
   return article.html;
  };
+ const hours=unfold([{id:"1",name:"Test",km:1,status:"open",hours:"Mo-Fr 09:00-12:30",week:[{date:"2026-12-31",hours:[["09:00","12:30"]]},{date:"2027-01-01",hours:[],holiday:true,unsure:true},{date:"2027-01-02",hours:[]},{date:"2027-01-03",hours:[["00:00","24:00"]]}]}]);
+ for(const part of ["Today","9:00","12:30","Friday, Jan 1","Public holiday · hours not published","Saturday","Closed","Open 24 hours"])assert.ok(hours.includes(part),part);
+ assert.ok(!hours.includes("Mo-Fr"));
+ assert.ok(unfold([{id:"1",name:"Test",km:1,hours:"on request",week:null}]).includes("on request"));
  const above=html=>{assert.equal(html.split("pharmacie-de-garde.ameli.fr").length,2);return html.indexOf("pharmacie-de-garde.ameli.fr")<html.indexOf("<details")};
  assert.ok(above(unfold([{id:"1",name:"Test",km:1,status:"closed"}])));
  assert.ok(!above(unfold([{id:"1",name:"Test",km:1,status:"open"}])));

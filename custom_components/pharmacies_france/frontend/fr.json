@@ -29,5 +29,8 @@
   "holiday": "Férié",
   "holiday_hours": "horaires non publiés",
   "missing": "Entité introuvable",
-  "duty": "Trouver une pharmacie de garde"
+  "duty": "Trouver une pharmacie de garde",
+  "today": "Aujourd'hui",
+  "always": "Ouvert 24 h/24",
+  "week": "Horaires d'ouverture"
 }

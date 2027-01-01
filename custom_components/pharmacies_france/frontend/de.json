@@ -29,5 +29,8 @@
   "holiday": "Feiertag",
   "holiday_hours": "Öffnungszeiten nicht veröffentlicht",
   "missing": "Entität nicht gefunden",
-  "duty": "Notdienstapotheke finden"
+  "duty": "Notdienstapotheke finden",
+  "today": "Heute",
+  "always": "24 Stunden geöffnet",
+  "week": "Öffnungszeiten"
 }

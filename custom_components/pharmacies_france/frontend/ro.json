@@ -29,5 +29,8 @@
   "holiday": "Sărbătoare legală",
   "holiday_hours": "program nepublicat",
   "missing": "Entitatea nu a fost găsită",
-  "duty": "Găsiți o farmacie de gardă"
+  "duty": "Găsiți o farmacie de gardă",
+  "today": "Azi",
+  "always": "Deschis non-stop",
+  "week": "Program"
 }

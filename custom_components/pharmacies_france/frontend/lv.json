@@ -29,5 +29,8 @@
   "holiday": "Svētku diena",
   "holiday_hours": "darba laiks nav publicēts",
   "missing": "Entītija nav atrasta",
-  "duty": "Atrast dežūraptieku"
+  "duty": "Atrast dežūraptieku",
+  "today": "Šodien",
+  "always": "Atvērts visu diennakti",
+  "week": "Darba laiks"
 }

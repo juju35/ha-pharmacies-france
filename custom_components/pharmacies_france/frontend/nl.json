@@ -29,5 +29,8 @@
   "holiday": "Feestdag",
   "holiday_hours": "openingstijden niet gepubliceerd",
   "missing": "Entiteit niet gevonden",
-  "duty": "Dienstdoende apotheek zoeken"
+  "duty": "Dienstdoende apotheek zoeken",
+  "today": "Vandaag",
+  "always": "24 uur open",
+  "week": "Openingstijden"
 }

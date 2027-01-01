@@ -29,5 +29,8 @@
   "holiday": "Feriado",
   "holiday_hours": "horário não publicado",
   "missing": "Entidade não encontrada",
-  "duty": "Encontrar uma farmácia de serviço"
+  "duty": "Encontrar uma farmácia de serviço",
+  "today": "Hoje",
+  "always": "Aberta 24 horas",
+  "week": "Horário de funcionamento"
 }
