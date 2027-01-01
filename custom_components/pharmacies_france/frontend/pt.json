@@ -25,5 +25,8 @@
   "unknown": "Desconhecido",
   "rx": "Com receita",
   "note": "Horário normal sem plantões.",
-  "empty": "Sem resultados."
+  "empty": "Sem resultados.",
+  "holiday": "Feriado",
+  "holiday_hours": "horário não publicado",
+  "missing": "Entidade não encontrada"
 }

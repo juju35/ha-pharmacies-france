@@ -25,5 +25,8 @@
   "unknown": "Desconocido",
   "rx": "Con receta",
   "note": "Horario habitual sin guardias.",
-  "empty": "Sin resultados."
+  "empty": "Sin resultados.",
+  "holiday": "Festivo",
+  "holiday_hours": "horario no publicado",
+  "missing": "Entidad no encontrada"
 }

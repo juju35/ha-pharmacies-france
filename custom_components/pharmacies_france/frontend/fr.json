@@ -25,5 +25,8 @@
   "unknown": "Inconnu",
   "rx": "Délivrance sur ordonnance",
   "note": "Horaires habituels uniquement. Les gardes ne sont pas indiquées.",
-  "empty": "Aucun site correspondant."
+  "empty": "Aucun site correspondant.",
+  "holiday": "Férié",
+  "holiday_hours": "horaires non publiés",
+  "missing": "Entité introuvable"
 }

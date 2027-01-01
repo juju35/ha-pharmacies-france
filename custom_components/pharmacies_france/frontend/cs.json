@@ -25,5 +25,8 @@
   "unknown": "Neznámé",
   "rx": "Na předpis",
   "note": "Pouze běžná otevírací doba.",
-  "empty": "Nic nenalezeno."
+  "empty": "Nic nenalezeno.",
+  "holiday": "Státní svátek",
+  "holiday_hours": "otevírací doba nezveřejněna",
+  "missing": "Entita nenalezena"
 }

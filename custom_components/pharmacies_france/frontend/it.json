@@ -25,5 +25,8 @@
   "unknown": "Sconosciuto",
   "rx": "Su ricetta",
   "note": "Orari ordinari senza turni.",
-  "empty": "Nessun risultato."
+  "empty": "Nessun risultato.",
+  "holiday": "Festivo",
+  "holiday_hours": "orari non pubblicati",
+  "missing": "Entità non trovata"
 }
