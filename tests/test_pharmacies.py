@@ -117,3 +117,22 @@ async def test_home(hass):
         assert await hass.config_entries.async_reload(r["result"].entry_id)
         assert directory.call_args[0][1]["lat"] == 48.2
         assert (await add())["type"] is FlowResultType.ABORT
+
+
+@pytest.mark.parametrize(
+    ("hours", "when", "status", "change"),
+    [
+        ("Mo-Sa 09:00-19:30", (2027, 1, 1, 15), None, None),
+        ("Mo-Sa 09:00-19:30; PH off", (2027, 1, 1, 15), "closed", "2027-01-02T09:00"),
+        ("Mo-Sa,PH 09:00-19:30", (2027, 1, 1, 15), "open", "2027-01-01T19:30"),
+        ("24/7", (2027, 1, 1, 15), "open", None),
+        ("Mo-Sa 09:00-19:30", (2026, 12, 31, 15), "open", "2026-12-31T19:30"),
+        ("Mo-Sa 09:00-19:30", (2026, 12, 31, 21), "closed", None),
+        ("Mo-Sa 09:00-19:30", (2027, 1, 2, 15), "open", "2027-01-02T19:30"),
+    ],
+)
+def test_public_holidays(hours, when, status, change):
+    """Hours silent on public holidays are unknown on such a day."""
+    row = describe([{"hours": hours, "km": 1}], datetime(*when, tzinfo=PARIS))["locations"][0]
+    assert row["status"] == status
+    assert (row["next_change"] or "")[:16] == (change or "")

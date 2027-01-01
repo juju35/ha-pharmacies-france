@@ -127,7 +127,7 @@ Examples with fictional data.
 
 ## How it works
 
-Regular opening hours are indicative. They do not identify on-call pharmacies. Confirm with the pharmacy before travelling. Holiday rules apply when specified in the published schedule. A missing accessibility or prescription tag gives no information. Data can be incomplete or outdated.
+Regular opening hours are indicative. They do not identify on-call pharmacies. Confirm with the pharmacy before travelling. Holiday rules apply when specified in the published schedule. Otherwise the opening is unknown on a public holiday. A missing accessibility or prescription tag gives no information. Data can be incomplete or outdated.
 
 [French commune search](https://geo.api.gouv.fr/) receives the town or postcode when supplied. [MagOSM](https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans-openstreetmap) receives an outward-rounded bounding box. The centre is kept locally. Directory data refreshes daily per search, with a five-minute retry delay after failure. The schedule is recalculated every minute in Europe/Paris. Requests are capped at 2,000 features and 6 MB. Reduce the radius if the area is too dense. OpenStreetMap opens only when the map link is selected.
 
