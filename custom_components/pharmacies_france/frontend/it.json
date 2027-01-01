@@ -28,5 +28,6 @@
   "empty": "Nessun risultato.",
   "holiday": "Festivo",
   "holiday_hours": "orari non pubblicati",
-  "missing": "Entità non trovata"
+  "missing": "Entità non trovata",
+  "duty": "Trova una farmacia di turno"
 }

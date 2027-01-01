@@ -28,5 +28,6 @@
   "empty": "Sin resultados.",
   "holiday": "Festivo",
   "holiday_hours": "horario no publicado",
-  "missing": "Entidad no encontrada"
+  "missing": "Entidad no encontrada",
+  "duty": "Buscar una farmacia de guardia"
 }

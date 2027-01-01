@@ -3,7 +3,7 @@
 ## 1.2.1 - 2027-01-01
 
 ### Bug fixes
-- Cards: remove the on-call service added in 1.2.0, a private and paid one.
+- Cards: remove the on-call service added in 1.2.0, a private and paid one. A link to the free one of the French health insurance, [pharmacie-de-garde.ameli.fr](https://pharmacie-de-garde.ameli.fr), takes its place in the full card, above the list when none is open.
 
 ## 1.2.0 - 2027-01-01
 

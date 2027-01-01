@@ -1,4 +1,6 @@
 const SOURCE="https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans-openstreetmap";
+// The on-call pharmacies of the French public health insurance: free, without an account.
+const DUTY="https://pharmacie-de-garde.ameli.fr";
 const link=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 class PharmacyCard extends Shell{
  static getStubConfig(h){
@@ -78,9 +80,13 @@ class PharmacyCard extends Shell{
   if(!rows.some(r=>r.status==='open'))scene=scene.replaceAll('#1bbb84','#869d99').replaceAll('#b2ffce','#c3d4d0');
   const head=header(this.cfg,t,info,this.mini,this.expanded,scene);
   const select=['all','open','accessible'].map(k=>`<option value="${k}" ${k===this.filter?'selected':''}>${esc(k==='accessible'?t.access:t[k])}</option>`).join('');
+  // On-call pharmacies: above the list when none is open, under it otherwise.
+  const none=rows.length>0&&!rows.some(r=>r.status==='open');
+  const duty=`${link(DUTY,t.duty)} (ameli.fr)`;
   this.fill(head+(brief?'':`<section><div class="flex"><b>${esc(t.near)} · ${items.length}</b><select aria-label="${esc(t.near)}">${select}</select></div>
+  ${none?`<p><small>${duty}</small></p>`:''}
   ${items.map(r=>this.row(r,t)).join('')||`<p>${esc(missing?`${t.missing}: ${this.cfg.entity}`:!entity||entity.state==='unavailable'?t.unknown:t.empty)}</p>`}
-  <p><small>${esc(t.note)}</small></p><small>${link(SOURCE,'MagOSM')} · © OpenStreetMap</small></section>`));
+  <p><small>${esc(t.note)}${none?'':`<br>${duty}`}</small></p><small>${link(SOURCE,'MagOSM')} · © OpenStreetMap</small></section>`));
  }
 }
 class Mini extends PharmacyCard{mini=true}

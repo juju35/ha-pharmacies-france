@@ -28,5 +28,6 @@
   "empty": "Aucun site correspondant.",
   "holiday": "Férié",
   "holiday_hours": "horaires non publiés",
-  "missing": "Entité introuvable"
+  "missing": "Entité introuvable",
+  "duty": "Trouver une pharmacie de garde"
 }
