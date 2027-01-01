@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pharmacies",
+        "data": {
+          "area": "Commune ou code postal (vide pour Home Assistant)",
+          "radius": "km"
+        }
+      },
+      "location": {
+        "title": "Pharmacies",
+        "data": {
+          "place": "Lieu"
+        }
+      }
+    },
+    "error": {
+      "empty": "Aucun site correspondant.",
+      "cannot_connect": "Annuaire indisponible."
+    },
+    "abort": {
+      "already_configured": "Ce lieu est déjà configuré.",
+      "cannot_connect": "Annuaire indisponible."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Ouvert",
+          "closed": "Fermé"
+        }
+      }
+    }
+  }
+}

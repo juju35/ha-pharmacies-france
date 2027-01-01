@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Farmacias",
+        "data": {
+          "area": "Municipio o código postal",
+          "radius": "km"
+        }
+      },
+      "location": {
+        "title": "Farmacias",
+        "data": {
+          "place": "Lugar"
+        }
+      }
+    },
+    "error": {
+      "empty": "Sin resultados.",
+      "cannot_connect": "Directorio no disponible."
+    },
+    "abort": {
+      "already_configured": "Este lugar ya está configurado.",
+      "cannot_connect": "Directorio no disponible."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Abierto",
+          "closed": "Cerrado"
+        }
+      }
+    }
+  }
+}

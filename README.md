@@ -1,14 +1,143 @@
-# Pharmacies France
+# ha-pharmacies-france
 
-Design proposal for a Home Assistant integration with full and compact Lovelace cards. No installable release yet.
+<!-- ha-marketplace:exclude-start -->
+[![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![HACS Validation](https://github.com/juju35/ha-pharmacies-france/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-pharmacies-france/actions/workflows/hacs.yml)
+[![Validate](https://github.com/juju35/ha-pharmacies-france/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-pharmacies-france/actions/workflows/validate.yml)
+[![Lint](https://github.com/juju35/ha-pharmacies-france/actions/workflows/lint.yml/badge.svg)](https://github.com/juju35/ha-pharmacies-france/actions/workflows/lint.yml)
+[![Release](https://img.shields.io/github/v/release/juju35/ha-pharmacies-france)](https://github.com/juju35/ha-pharmacies-france/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-pharmacies-france/blob/main/LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
 
-Open [the standalone mockup](design/preview.html) locally to try the filters, switch pharmacies and compare light and dark themes. All names, results and opening times in this example are fictional.
+<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/custom_components/pharmacies_france/brand/icon.png" alt="Pharmacies France" width="120"></p>
 
-![Two light layouts](design/light.png)
-![Two dark layouts](design/dark.png)
+<p align="center"><a href="https://buymeacoffee.com/julienstep9">Buy me a coffee</a> · <a href="https://github.com/juju35/ha-pharmacies-france">Star on GitHub</a></p>
 
-## Recommendation
+Find nearby pharmacies, compare published hours and open contact details from Home Assistant.
 
-Start with the distance-sorted list (A). Open the details from B inline instead of leaving the dashboard. The compact card should show the closest matching location and its next published closing time. Always offer a way to include unknown hours.
+<!-- ha-marketplace:exclude-start -->
+## Installation
 
-See [the roadmap](ROADMAP.md) for data validation and implementation milestones.
+[![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-pharmacies-france&category=integration)
+
+After the first release, open **Settings → Marketplace → Custom repositories** and add `https://github.com/juju35/ha-pharmacies-france` as **integration**. Install **Pharmacies France** and restart Home Assistant.
+
+### Manual installation
+
+Copy the integration folder under `custom_components` and restart.
+
+<!-- ha-marketplace:exclude-end -->
+
+## Configuration
+
+Add **Pharmacies France** in Settings → Devices & services. Search by commune or postcode, or leave the location empty to use Home Assistant coordinates. Choose a radius of 1–20 km and confirm the location. Use one entry per search. This release targets metropolitan France, including Corsica.
+
+The nearest twelve matching records are sorted by straight-line distance. The sensor is open when at least one of those records is scheduled to be open. It is closed only when every result is known and closed. Missing hours produce unknown when no opening is confirmed. A failed download makes the sensor unavailable.
+
+## Dashboard
+
+Select the sensor in the visual editor. Use the actual entity ID assigned to the entry.
+
+```yaml
+type: custom:pharmacies-france-card
+entity: sensor.brest_5_km
+title: Pharmacies
+illustration: true
+illustration_theme: auto
+```
+
+Use `custom:pharmacies-france-mini-card` for the nearest open result and an expand button. Set `zoom: false` to hide it. Both editors support title, entity, illustration and auto/day/night. Filter by scheduled opening or wheelchair access. Expand a row for hours, published services, phone and directions. A star pins a favourite in this browser only.
+
+### Optional reminder
+
+The sensor exposes `open_count`, `locations` and `next_closing` for the nearest scheduled open result. Replace the entity ID in this example. Home Assistant creates a persistent notification only when the scheduled closing time is 30 minutes away.
+
+```yaml
+alias: Pharmacy reminder
+triggers:
+  - trigger: time_pattern
+    minutes: "/1"
+conditions:
+  - condition: template
+    value_template: >
+      {% set end = as_timestamp(state_attr('sensor.brest_5_km', 'next_closing'), 0) %}
+      {{ is_state('sensor.brest_5_km','open') and 1740 < end - as_timestamp(now()) <= 1800 }}
+actions:
+  - action: persistent_notification.create
+    data:
+      notification_id: pharmacy_closing
+      message: Check the published closing time of your nearest pharmacy.
+```
+
+## Coverage and privacy
+
+Regular opening hours are indicative. They do not identify on-call pharmacies. Confirm with the pharmacy before travelling. Holiday rules apply when specified in the published schedule. A missing accessibility or prescription tag gives no information. Data can be incomplete or outdated.
+
+[French commune search](https://geo.api.gouv.fr/) receives the town or postcode when supplied. [MagOSM](https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans-openstreetmap) receives an outward-rounded bounding box. The centre is kept locally. Directory data refreshes daily per search, with a five-minute retry delay after failure. The schedule is recalculated every minute in Europe/Paris. Requests are capped at 2,000 features and 6 MB. Reduce the radius if the area is too dense. OpenStreetMap opens only when the map link is selected.
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+## Screenshots
+
+Examples with fictional data.
+
+| Light | Dark |
+|---|---|
+| ![card](https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card.png) | ![card dark](https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card-dark.png) |
+| ![mini](https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini.png) | ![mini dark](https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini-dark.png) |
+
+## Development
+
+Use Python 3.14 and install `requirements_test.txt`. Run `python scripts/build.py` after modifying the card in `src/`. Commit the assembled resource. Run `pytest`, `node --test test/*.test.mjs`, `pre-commit run -a` and `python scripts/check_screenshots.py`. The screenshot workflow uses mock data.
+
+For temporary debug logging add this to configuration.yaml and remove it after testing.
+
+```yaml
+logger:
+  logs:
+    custom_components.pharmacies_france: debug
+```
+
+[Report an issue](https://github.com/juju35/ha-pharmacies-france/issues) · [Discussions](https://github.com/juju35/homeassistant-projects/discussions)
+
+## Translations
+
+Home Assistant loads translations for setup and dashboard controls in 22 languages. Published names and source data retain their original wording.
+
+| Language | Code |
+|---|---|
+| Français | `fr` |
+| English | `en` |
+| Deutsch | `de` |
+| Español | `es` |
+| Italiano | `it` |
+| Nederlands | `nl` |
+| Português (Portugal) | `pt` |
+| Polski | `pl` |
+| Serbian (Cyrillic) | `sr` |
+| Serbian (Latin) | `sr-Latn` |
+| Romanian | `ro` |
+| Danish | `da` |
+| Swedish | `sv` |
+| Bulgarian | `bg` |
+| Russian | `ru` |
+| Ukrainian | `uk` |
+| Hungarian | `hu` |
+| Slovak | `sk` |
+| Czech | `cs` |
+| Slovenian | `sl` |
+| Latvian | `lv` |
+| Greek | `el` |
+
+Contributions for additional languages are welcome!
+
+## License
+
+[MIT](https://github.com/juju35/ha-pharmacies-france/blob/main/LICENSE)
+
+## Support
+
+If you find this project useful, you can support its development:
+
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>

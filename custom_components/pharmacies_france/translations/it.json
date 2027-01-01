@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Farmacie",
+        "data": {
+          "area": "Comune o CAP",
+          "radius": "km"
+        }
+      },
+      "location": {
+        "title": "Farmacie",
+        "data": {
+          "place": "Luogo"
+        }
+      }
+    },
+    "error": {
+      "empty": "Nessun risultato.",
+      "cannot_connect": "Elenco non disponibile."
+    },
+    "abort": {
+      "already_configured": "Luogo già configurato.",
+      "cannot_connect": "Elenco non disponibile."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Aperto",
+          "closed": "Chiuso"
+        }
+      }
+    }
+  }
+}

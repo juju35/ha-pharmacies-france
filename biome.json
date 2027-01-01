@@ -1,0 +1,36 @@
+{
+  "files": {
+    "includes": [
+      "**",
+      "!!**/design",
+      "!!**/custom_components/*/frontend"
+    ]
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "correctness": {
+        "noInnerDeclarations": "off"
+      },
+      "suspicious": {
+        "noAssignInExpressions": "off"
+      },
+      "performance": {
+        "noDynamicNamespaceImportAccess": "off"
+      }
+    }
+  },
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  },
+  "javascript": {
+    "globals": [
+      "customElements",
+      "HTMLElement",
+      "hass"
+    ]
+  }
+}

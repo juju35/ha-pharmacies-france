@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Apoteke",
+        "data": {
+          "area": "Grad ili poštanski broj",
+          "radius": "km"
+        }
+      },
+      "location": {
+        "title": "Apoteke",
+        "data": {
+          "place": "Mesto"
+        }
+      }
+    },
+    "error": {
+      "empty": "Nema rezultata.",
+      "cannot_connect": "Imenik nije dostupan."
+    },
+    "abort": {
+      "already_configured": "Mesto je već dodato.",
+      "cannot_connect": "Imenik nije dostupan."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Otvoreno",
+          "closed": "Zatvoreno"
+        }
+      }
+    }
+  }
+}

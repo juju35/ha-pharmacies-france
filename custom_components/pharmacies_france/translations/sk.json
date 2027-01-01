@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lekárne",
+        "data": {
+          "area": "Obec alebo PSČ",
+          "radius": "km"
+        }
+      },
+      "location": {
+        "title": "Lekárne",
+        "data": {
+          "place": "Miesto"
+        }
+      }
+    },
+    "error": {
+      "empty": "Žiadne výsledky.",
+      "cannot_connect": "Adresár nie je dostupný."
+    },
+    "abort": {
+      "already_configured": "Miesto už je pridané.",
+      "cannot_connect": "Adresár nie je dostupný."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Otvorené",
+          "closed": "Zatvorené"
+        }
+      }
+    }
+  }
+}
