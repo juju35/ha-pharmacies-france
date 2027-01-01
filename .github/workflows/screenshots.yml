@@ -5,6 +5,9 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - "src/**"
+      - "scripts/build.py"
+      - "scripts/mock.js"
       - "custom_components/**/frontend/**"
       - "scripts/screenshots.py"
       - ".github/workflows/screenshots.yml"
@@ -75,6 +78,8 @@ jobs:
           ffmpeg -version > /dev/null
       - name: Render screenshots
         run: |
+          python scripts/build.py
+          python scripts/check_browser.py
           set -o pipefail
           python scripts/screenshots.py 2>&1 | tee /tmp/screenshots.log || {
             echo "::error::screenshots failed: $(tail -c 1200 /tmp/screenshots.log | tr -d '\r' | tr '\n' ' ')"

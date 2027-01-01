@@ -1,4 +1,4 @@
-"""Assemble the dependency-free browser module. Commit the reproducible output."""
+"""Assemble the dependency-free browser module."""
 
 import json
 from pathlib import Path

@@ -33,6 +33,7 @@ jobs:
         run: |
           VERSION="$(jq -r .version custom_components/pharmacies_france/manifest.json)"
           grep -q "^VERSION: Final = \"$VERSION\"$" custom_components/pharmacies_france/const.py || { echo "::error file=custom_components/pharmacies_france/const.py::VERSION is not $VERSION in const.py"; exit 1; }
+          python3 scripts/build.py
           CARD=custom_components/pharmacies_france/frontend/pharmacies-france-card.js
           grep -q "PHARMACIES_FRANCE_CARD_VERSION = '$VERSION'" "$CARD" || { echo "::error file=$CARD::version $VERSION not found in $CARD"; exit 1; }
           grep -q "^## $VERSION " CHANGELOG.md || { echo "::error file=CHANGELOG.md::no '## $VERSION' entry in CHANGELOG.md"; exit 1; }
@@ -79,7 +80,9 @@ jobs:
         run: python -c 'from homeassistant.const import __version__; print(f"::notice::Home Assistant {__version__}")'
 
       - name: Run tests
-        run: pytest
+        run: |
+          python3 scripts/build.py
+          pytest
 
   pytest-min-ha:
     name: Tests (minimum Home Assistant)
@@ -99,7 +102,9 @@ jobs:
         run: pip install "pytest-homeassistant-custom-component==0.13.269" "pycares<5" opening-hours-py==2.1.6
 
       - name: Run tests
-        run: pytest
+        run: |
+          python3 scripts/build.py
+          pytest
 
   card-tests:
     name: Card tests

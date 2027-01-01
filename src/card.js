@@ -2,8 +2,12 @@ const SOURCE="https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans
 const link=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 class PharmacyCard extends Shell{
  static getStubConfig(h){
-  return {entity:Object.keys(h?.states||{}).find(id=>h.states[id].attributes?.source===SOURCE)||"sensor.pharmacies_france"};
+  return {entity:Object.keys(h?.states||{}).find(id=>h.states[id].attributes?.source===SOURCE&&!h.entities?.[id]?.hidden&&!h.entities?.[id]?.entity_category)||"sensor.pharmacies_france"};
  }
+ connectedCallback(){
+  this.timer=window.setInterval(()=>{if(document.visibilityState==='visible')this.render()},60000);
+ }
+ disconnectedCallback(){clearInterval(this.timer)}
  constructor(){
   super();
   this.filter='all';
@@ -47,7 +51,9 @@ class PharmacyCard extends Shell{
   items.sort((a,b)=>Number(b.id===this.favourite)-Number(a.id===this.favourite));
   const top=items.find(r=>r.status==='open')||items[0];
   const brief=this.mini&&!this.expanded;
-  const sub=brief&&top?`${t[top.status]||t.unknown} · ${top.km} km`:entity?.attributes?.friendly_name||t.unknown;
+  const next=top?.next_change?new Date(top.next_change):null;
+  const until=top?.status==='open'&&next&&Number.isFinite(+next)?t.until.replace('{time}',next.toLocaleString(this.h.language,{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})):'';
+  const sub=brief&&top?[t[top.status]||t.unknown,until,top.km+' km'].filter(Boolean).join(' · '):entity?.attributes?.friendly_name||t.unknown;
   const title=this.cfg.title||(brief&&top?top.name:t.title);
   let scene=SCENE;
   if(!rows.some(r=>r.status==='open'))scene=scene.replaceAll('#1bbb84','#869d99').replaceAll('#b2ffce','#c3d4d0');

@@ -66,6 +66,7 @@ jobs:
         if: steps.version.outputs.exists == 'false'
         run: |
           npm install --no-save --no-package-lock esbuild@0.28.2
+          python3 scripts/build.py
           node scripts/minify.mjs custom_components/pharmacies_france
 
       - name: Build zip and notes

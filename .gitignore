@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .venv/
 report/
+/custom_components/pharmacies_france/frontend/pharmacies-france-card.js

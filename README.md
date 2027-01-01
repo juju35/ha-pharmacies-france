@@ -25,7 +25,7 @@ After the first release, open **Settings → Marketplace → Custom repositories
 
 ### Manual installation
 
-Copy the integration folder under `custom_components` and restart.
+Extract the **pharmacies_france.zip** release into `config/custom_components/pharmacies_france/` and restart. For a source checkout, run `python3 scripts/build.py` from the repository root before copying `custom_components/pharmacies_france/`.
 
 <!-- ha-marketplace:exclude-end -->
 
@@ -87,9 +87,17 @@ Examples with fictional data.
 | ![card](https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card.png) | ![card dark](https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card-dark.png) |
 | ![mini](https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini.png) | ![mini dark](https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini-dark.png) |
 
+## Configuration options
+
+| Option | Available in |
+|---|---|
+| `title`, `illustration`, `illustration_theme` | Both visual editor and YAML |
+| `zoom` on the mini card | Both visual editor and YAML |
+| `entity` | Both visual editor and YAML |
+
 ## Development
 
-Use Python 3.14 and install `requirements_test.txt`. Run `python scripts/build.py` after modifying the card in `src/`. Commit the assembled resource. Run `pytest`, `node --test test/*.test.mjs`, `pre-commit run -a` and `python scripts/check_screenshots.py`. The screenshot workflow uses mock data.
+Use Python 3.14 and install `requirements_test.txt`. Run `python scripts/build.py` after modifying the card in `src/`. The generated JavaScript is ignored by Git and assembled again for releases. Run `pytest`, `node --test test/*.test.mjs`, `pre-commit run -a` and `python scripts/check_screenshots.py`. The screenshot workflow uses mock data.
 
 For temporary debug logging add this to configuration.yaml and remove it after testing.
 
