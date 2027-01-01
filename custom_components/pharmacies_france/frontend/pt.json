@@ -28,5 +28,7 @@
   "empty": "Sem resultados.",
   "holiday": "Feriado",
   "holiday_hours": "horário não publicado",
-  "missing": "Entidade não encontrada"
+  "missing": "Entidade não encontrada",
+  "duty": "Farmácia de serviço",
+  "duty_short": "Serviço"
 }

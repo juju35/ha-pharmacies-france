@@ -35,6 +35,8 @@ Home Assistant integration that answers **"which pharmacy is open near home?"** 
 - **Open, closing soon, closed or unknown**, read again every minute from the published hours, with the next change: *until 19:30*, *opens Wed 08:30*
 - **Public holidays**: when the published hours say nothing of them, the cards say so, and never show the pharmacy as open
 - **Details** of a pharmacy, unfolded at a tap: address, hours, wheelchair access, prescription dispensing, phone, website and map
+- **Open ones never hidden**: in the evening or on a Sunday, an open pharmacy is listed even when many closed ones are nearer
+- **On-call service** when none is open: 3237 (€0.35/min) and its free website [3237.fr](https://www.3237.fr)
 - **Filters**: all, open, or with wheelchair access
 - **Favourite**: a star puts a pharmacy first, in this browser
 - **Illustrated header** on both cards: a pharmacy in its street, its cross lit when one is open around; night with a dark theme, `illustration: false` for the classic header
@@ -46,7 +48,7 @@ Home Assistant integration that answers **"which pharmacy is open near home?"** 
 - English, French, German, Spanish, Serbian (Cyrillic and Latin), Italian, Dutch, European Portuguese, Polish, Romanian, Danish, Swedish, Bulgarian, Russian, Ukrainian, Hungarian, Slovak, Czech, Slovenian, Latvian and Greek
 
 > [!NOTE]
-> **On-call pharmacies are not listed**: the hours are the regular ones, as OpenStreetMap contributors published them. They can be missing or out of date. Call the pharmacy before you leave.
+> **On-call pharmacies are not listed**: the hours are the regular ones, as OpenStreetMap contributors published them. They can be missing or out of date. Call the pharmacy before you leave. The 3237 service does not cover every department: elsewhere, the door of a closed pharmacy tells the one on call.
 
 ## Prerequisites
 
@@ -93,7 +95,7 @@ If your dashboards are in YAML mode, the cards are loaded on every page without 
 2. Choose **Around home**, or **Around a town** and type its name or its postcode
 3. Choose the radius, from 1 to 20 km (5 by default), and for a town pick the right one in the list
 
-Add the integration again to follow another place. A search keeps the twelve nearest pharmacies.
+Add the integration again to follow another place. A search lists the twelve nearest pharmacies, and the twelve nearest open ones of the whole radius.
 
 ### Card types
 
@@ -155,14 +157,14 @@ One sensor per search, named after it: `sensor.home_5_km` for a search of 5 km a
 
 | State | Meaning |
 |---|---|
-| `open` | At least one pharmacy is open |
-| `closed` | The hours of all of them are known, and all are closed |
-| `unknown` | None is known to be open, and the hours of some are unknown |
+| `open` | At least one pharmacy of the radius is open |
+| `closed` | None is open, and the hours of the twelve nearest are known |
+| `unknown` | None is known to be open, and the hours of some of the twelve nearest are unknown |
 | `unavailable` | The directory could not be read |
 
 | Attribute | What it gives |
 |---|---|
-| `open_count` | How many are open |
+| `open_count` | How many are open in the whole radius |
 | `next_closing` | When the nearest open one closes |
 | `locations` | The pharmacies, the nearest first: `name`, `km`, `status`, `next_change`, `hours`, `address`, `phone`, `website`, `lat`, `lon`, `wheelchair`, `dispensing`, and `holiday` (true on a public holiday the hours say nothing of) |
 

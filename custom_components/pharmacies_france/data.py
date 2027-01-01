@@ -6,6 +6,7 @@ import asyncio
 import json
 import math
 import re
+from functools import lru_cache
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
@@ -16,6 +17,7 @@ from opening_hours import OpeningHours, ParserError
 PARIS = ZoneInfo("Europe/Paris")
 SOURCE = "https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans-openstreetmap"
 OPTIONS = ["open", "closed"]
+LISTED = 12
 # The trailing slash matters: without it the server redirects, and redirects are refused below.
 WFS = "https://magosm.magellium.com/geoserver/wfs/"
 COMMUNES = "https://geo.api.gouv.fr/communes"
@@ -111,40 +113,52 @@ def nearby(payload, lon, lat, radius, origin=None):
             }
         except (KeyError, ValueError, TypeError, IndexError):
             continue
-    return sorted(found.values(), key=lambda r: r["km"])[:12]
+    return sorted(found.values(), key=lambda r: r["km"])
+
+
+@lru_cache(maxsize=4096)
+def schedule(hours):
+    """Published hours, parsed once: the whole area is read again every minute."""
+    return OpeningHours(hours, timezone=PARIS, country="FR")
 
 
 def unsure(hours, when):
     """Hours that say nothing of public holidays tell nothing on such a day (24/7 holds every day)."""
     if re.search(r"\bPH\b", hours) or hours.strip() == "24/7":
         return False
-    return OpeningHours("PH 00:00-24:00", timezone=PARIS, country="FR").is_open(when)
+    return schedule("PH 00:00-24:00").is_open(when)
+
+
+def opening(row, now):
+    """A pharmacy with what its hours say now."""
+    status = change = None
+    holiday = False
+    if row["hours"]:
+        try:
+            hours = schedule(row["hours"])
+            holiday = unsure(row["hours"], now)
+            if not holiday and not hours.is_unknown(now):
+                status = "open" if hours.is_open(now) else "closed"
+                when = hours.next_change(now)
+                # Not "opens tomorrow at 9:00" when tomorrow is a holiday either.
+                known = when and when.year < 9999 and (status == "open" or not unsure(row["hours"], when))
+                change = when.isoformat() if known else None
+        except (ParserError, ValueError, TypeError, OverflowError):
+            status = change = None
+    return dict(row, km=round(row["km"], 2), status=status, next_change=change, holiday=holiday)
 
 
 def describe(rows, now):
-    locations = []
-    for row in rows:
-        status = change = None
-        holiday = False
-        if row["hours"]:
-            try:
-                hours = OpeningHours(row["hours"], timezone=PARIS, country="FR")
-                holiday = unsure(row["hours"], now)
-                if not holiday and not hours.is_unknown(now):
-                    status = "open" if hours.is_open(now) else "closed"
-                    when = hours.next_change(now)
-                    # Not "opens tomorrow at 9:00" when tomorrow is a holiday either.
-                    known = when and when.year < 9999 and (status == "open" or not unsure(row["hours"], when))
-                    change = when.isoformat() if known else None
-            except (ParserError, ValueError, TypeError, OverflowError):
-                status = change = None
-        locations.append(dict(row, km=round(row["km"], 2), status=status, next_change=change, holiday=holiday))
-    opened = [r for r in locations if r["status"] == "open"]
-    known = locations and all(r["status"] for r in locations)
+    """The nearest pharmacies, and the nearest open ones however far they are in the area."""
+    everywhere = [opening(row, now) for row in rows]
+    nearest = everywhere[:LISTED]
+    opened = [r for r in everywhere if r["status"] == "open"]
+    shown = {id(r) for r in nearest + opened[:LISTED]}
+    known = nearest and all(r["status"] for r in nearest)
     return {
         "status": "open" if opened else "closed" if known else None,
         "open_count": len(opened),
-        "locations": locations,
+        "locations": [r for r in everywhere if id(r) in shown],
         "next_closing": opened[0]["next_change"] if opened else None,
     }
 
