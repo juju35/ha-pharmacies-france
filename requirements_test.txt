@@ -1,0 +1,4 @@
+# Pinned so a CI run is reproducible; Dependabot (pip) raises it. The "minimum Home Assistant" job pins its own
+# older version in validate.yml.
+pytest-homeassistant-custom-component==0.13.375
+opening-hours-py==2.1.6

@@ -1,0 +1,25 @@
+{
+  "minTokens": 50,
+  "threshold": 0,
+  "absolute": false,
+  "gitignore": true,
+  "ignore": [
+    "**/dist/**",
+    "**/vendor/**",
+    "**/node_modules/**",
+    "**/tests/**",
+    "**/test/**",
+    "**/.git/**",
+    "**/*.min.js",
+    "**/translations/**",
+    "**/strings.json",
+    "**/design/**",
+    "**/custom_components/*/frontend/**",
+    "**/src/*.svg"
+  ],
+  "reporters": [
+    "console",
+    "json"
+  ],
+  "output": "report"
+}

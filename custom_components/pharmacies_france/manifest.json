@@ -1,0 +1,26 @@
+{
+  "domain": "pharmacies_france",
+  "name": "Pharmacies France",
+  "after_dependencies": [
+    "frontend",
+    "lovelace"
+  ],
+  "categories": [
+    "local_services"
+  ],
+  "codeowners": [
+    "@juju35"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/juju35/ha-pharmacies-france",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/juju35/ha-pharmacies-france/issues",
+  "requirements": [
+    "opening-hours-py==2.1.6"
+  ],
+  "version": "1.0.0"
+}

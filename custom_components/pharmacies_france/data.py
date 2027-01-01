@@ -1,0 +1,140 @@
+"""Public pharmacy locations. Distances are evaluated locally from the selected centre."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import math
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
+
+from aiohttp import ClientError
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from opening_hours import OpeningHours, ParserError
+
+PARIS = ZoneInfo("Europe/Paris")
+SOURCE = "https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans-openstreetmap"
+OPTIONS = ["open", "closed"]
+WFS = "https://magosm.magellium.com/geoserver/wfs"
+COMMUNES = "https://geo.api.gouv.fr/communes"
+
+
+class DirectoryError(Exception):
+    """The public feed is unavailable or malformed."""
+
+
+async def request(hass, url, params, limit=6000000):
+    try:
+        async with (
+            asyncio.timeout(25),
+            async_get_clientsession(hass).get(url, params=params, allow_redirects=False) as response,
+        ):
+            if response.status != 200:
+                raise DirectoryError("Directory unavailable")
+            raw = bytearray()
+            async for chunk in response.content.iter_chunked(65536):
+                raw.extend(chunk)
+                if len(raw) > limit:
+                    raise DirectoryError("Response too large")
+            return await hass.async_add_executor_job(json.loads, raw)
+    except (TimeoutError, ClientError, ValueError, RecursionError) as err:
+        raise DirectoryError("Directory unavailable") from err
+
+
+def distance(lon, lat, x, y):
+    a = math.sin(math.radians(lat - y) / 2) ** 2
+    a += math.cos(math.radians(lat)) * math.cos(math.radians(y)) * math.sin(math.radians(lon - x) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(min(1, a)))
+
+
+def query(lon, lat, radius):
+    # Round outwards to 0.1 degrees, never submit precise household coordinates.
+    dy = radius / 110
+    dx = dy / math.cos(math.radians(abs(lat) + dy))
+    box = [
+        math.floor((lon - dx) * 10) / 10,
+        math.floor((lat - dy) * 10) / 10,
+        math.ceil((lon + dx) * 10) / 10,
+        math.ceil((lat + dy) * 10) / 10,
+    ]
+    return {
+        "service": "WFS",
+        "version": "2.0.0",
+        "request": "GetFeature",
+        "count": 2000,
+        "typeName": "magosm:pharmacies_point",
+        "outputFormat": "application/json",
+        "srsName": "EPSG:4326",
+        "bbox": ",".join(map(str, box)) + ",EPSG:4326",
+    }
+
+
+def nearby(payload, lon, lat, radius):
+    if not isinstance(payload, dict) or not isinstance(payload.get("features"), list):
+        raise DirectoryError("Invalid pharmacy feed")
+    if len(payload["features"]) >= 2000:
+        raise DirectoryError("Search area too dense")
+    found = {}
+    for feature in payload["features"]:
+        try:
+            x, y = feature["geometry"]["coordinates"][:2]
+            props = feature["properties"]
+            if not isinstance(props, dict) or not (-180 <= x <= 180 and -90 <= y <= 90):
+                continue
+            km = distance(lon, lat, x, y)
+            if km > radius:
+                continue
+            key = str(props.get("ref-FR-FINESS") or feature["id"])
+            if key in found and km >= found[key]["km"]:
+                continue
+            website = str(props.get("website") or props.get("contact-website") or "")
+            if urlparse(website).scheme not in ("http", "https"):
+                website = ""
+            found[key] = {
+                "id": key,
+                "name": str(props.get("name") or props.get("official_name") or "Pharmacie")[:100],
+                "km": km,
+                "lat": y,
+                "lon": x,
+                "hours": str(props.get("opening_hours") or "")[:512],
+                "phone": str(props.get("phone") or props.get("contact-phone") or "")[:48],
+                "website": website[:300],
+                "wheelchair": props.get("wheelchair"),
+                "dispensing": props.get("dispensing"),
+                "address": " ".join(
+                    str(props.get("addr-" + k) or "") for k in ("housenumber", "street", "city")
+                ).strip()[:200],
+            }
+        except (KeyError, ValueError, TypeError, IndexError):
+            continue
+    return sorted(found.values(), key=lambda r: r["km"])[:12]
+
+
+def describe(rows, now):
+    locations = []
+    for row in rows:
+        status = change = None
+        if row["hours"]:
+            try:
+                hours = OpeningHours(row["hours"], timezone=PARIS, country="FR")
+                if not hours.is_unknown(now):
+                    status = "open" if hours.is_open(now) else "closed"
+                    when = hours.next_change(now)
+                    change = when.isoformat() if when and when.year < 9999 else None
+            except (ParserError, ValueError, TypeError, OverflowError):
+                status = change = None
+        locations.append(dict(row, km=round(row["km"], 2), status=status, next_change=change))
+    opened = [r for r in locations if r["status"] == "open"]
+    known = locations and all(r["status"] for r in locations)
+    return {
+        "status": "open" if opened else "closed" if known else None,
+        "open_count": len(opened),
+        "locations": locations,
+        "next_closing": opened[0]["next_change"] if opened else None,
+    }
+
+
+async def directory(hass, data):
+    lon, lat, radius = data["lon"], data["lat"], data["radius"]
+    payload = await request(hass, WFS, query(lon, lat, radius))
+    return await hass.async_add_executor_job(nearby, payload, lon, lat, radius)

@@ -1,0 +1,37 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Farmacii",
+        "data": {
+          "area": "Oraș sau cod poștal",
+          "radius": "km"
+        }
+      },
+      "location": {
+        "title": "Farmacii",
+        "data": {
+          "place": "Loc"
+        }
+      }
+    },
+    "error": {
+      "empty": "Niciun rezultat.",
+      "cannot_connect": "Catalog indisponibil."
+    },
+    "abort": {
+      "already_configured": "Locația este deja configurată.",
+      "cannot_connect": "Catalog indisponibil."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Deschis",
+          "closed": "Închis"
+        }
+      }
+    }
+  }
+}
