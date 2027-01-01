@@ -70,7 +70,9 @@ def query(lon, lat, radius):
     }
 
 
-def nearby(payload, lon, lat, radius):
+def nearby(payload, lon, lat, radius, origin=None):
+    """The pharmacies within the radius of the centre, the nearest to the origin first (the centre by default)."""
+    origin = origin or (lon, lat)
     if not isinstance(payload, dict) or not isinstance(payload.get("features"), list):
         raise DirectoryError("Invalid pharmacy feed")
     if len(payload["features"]) >= 2000:
@@ -82,9 +84,9 @@ def nearby(payload, lon, lat, radius):
             props = feature["properties"]
             if not isinstance(props, dict) or not (-180 <= x <= 180 and -90 <= y <= 90):
                 continue
-            km = distance(lon, lat, x, y)
-            if km > radius:
+            if distance(lon, lat, x, y) > radius:
                 continue
+            km = distance(*origin, x, y)
             key = str(props.get("ref-FR-FINESS") or feature["id"])
             if key in found and km >= found[key]["km"]:
                 continue
@@ -138,4 +140,4 @@ def describe(rows, now):
 async def directory(hass, data):
     lon, lat, radius = data["lon"], data["lat"], data["radius"]
     payload = await request(hass, WFS, query(lon, lat, radius))
-    return await hass.async_add_executor_job(nearby, payload, lon, lat, radius)
+    return await hass.async_add_executor_job(nearby, payload, lon, lat, radius, data.get("origin"))

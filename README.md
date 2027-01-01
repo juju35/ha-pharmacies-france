@@ -65,7 +65,7 @@ Extract the **pharmacies_france.zip** release into `config/custom_components/pha
 
 ## Configuration
 
-Add **Pharmacies France** in Settings → Devices & services. Search by commune or postcode, or leave the location empty to use Home Assistant coordinates. Choose a radius of 1–20 km and confirm the location. Use one entry per search. This release targets metropolitan France, including Corsica.
+Add **Pharmacies France** in Settings → Devices & services. Choose **Around home** to search near the location set in Home Assistant, or **Around a town** to search by commune or postcode. Choose a radius of 1–20 km. Distances are measured from home and the nearest pharmacy comes first. For a town more than 50 km from home, they are measured from its centre. Use one entry per search. This release targets metropolitan France, including Corsica.
 
 The nearest twelve matching records are sorted by straight-line distance. The sensor is open when at least one of those records is scheduled to be open. It is closed only when every result is known and closed. Missing hours produce unknown when no opening is confirmed. A failed download makes the sensor unavailable.
 

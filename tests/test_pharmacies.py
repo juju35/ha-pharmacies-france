@@ -25,6 +25,10 @@ def test_distance_and_limits():
     assert len(result) == 1
     assert result[0]["km"] == pytest.approx(0.744, abs=0.01)
     assert result[0]["website"] == ""
+    # Kept within the radius of the centre, sorted from home.
+    result = nearby({"features": [pharmacy(2.01) | {"id": "b"}, pharmacy(2.03), pharmacy(3)]}, 2, 48, 5, (2.1, 48))
+    assert [row["id"] for row in result] == ["a", "b"]
+    assert result[0]["km"] == pytest.approx(5.21, abs=0.01)
     assert "2.12345" not in query(2.12345, 48, 5)["bbox"]
     with pytest.raises(DirectoryError):
         nearby({}, 2, 48, 5)
@@ -56,6 +60,8 @@ async def test_town(hass):
     ):
         flow = hass.config_entries.flow
         r = await flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+        assert r["type"] is FlowResultType.MENU
+        r = await flow.async_configure(r["flow_id"], {"next_step_id": "town"})
         r = await flow.async_configure(r["flow_id"], {"area": "Brest", "radius": 5})
         assert r["step_id"] == "location"
         r = await flow.async_configure(r["flow_id"], {"place": "29019"})
@@ -65,6 +71,11 @@ async def test_town(hass):
         assert hass.states.async_all("sensor")[0].state == "open"
         await entry.runtime_data.async_refresh()
         directory.assert_called_once()
+        assert "origin" not in directory.call_args[0][1]  # Home is too far from Brest in the tests.
+        hass.config.latitude, hass.config.longitude = 48.45, -4.4
+        assert await hass.config_entries.async_reload(entry.entry_id)
+        assert directory.call_args[0][1]["origin"] == (-4.4, 48.45)
+        assert directory.call_args[0][1]["lat"] == 48.4
         assert "Brest" not in str(await async_get_config_entry_diagnostics(hass, entry))
         assert await hass.config_entries.async_unload(entry.entry_id)
 
@@ -79,3 +90,30 @@ async def test_directory_address(hass, aioclient_mock):
     aioclient_mock.get(WFS, status=302)
     with pytest.raises(DirectoryError, match="HTTP 302"):
         await directory(hass, place)
+
+
+async def test_home(hass):
+    """Distances from home, which follow the location of Home Assistant."""
+    flow = hass.config_entries.flow
+
+    async def add():
+        r = await flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+        r = await flow.async_configure(r["flow_id"], {"next_step_id": "home"})
+        return await flow.async_configure(r["flow_id"], {"radius": 2})
+
+    with (
+        patch(f"custom_components.{DOMAIN}.async_setup_frontend"),
+        patch(f"custom_components.{DOMAIN}.async_register_resource"),
+        patch(f"custom_components.{DOMAIN}.coordinator.directory", return_value=[]) as directory,
+    ):
+        hass.config.latitude, hass.config.longitude = 32.9, -117.2
+        assert (await add())["errors"] == {"base": "empty"}
+        hass.config.latitude, hass.config.longitude = 48.1, -1.7
+        r = await add()
+        assert r["type"] is FlowResultType.CREATE_ENTRY
+        await hass.async_block_till_done()
+        assert directory.call_args[0][1] | {"lon": -1.7, "lat": 48.1, "radius": 2} == directory.call_args[0][1]
+        hass.config.latitude = 48.2
+        assert await hass.config_entries.async_reload(r["result"].entry_id)
+        assert directory.call_args[0][1]["lat"] == 48.2
+        assert (await add())["type"] is FlowResultType.ABORT

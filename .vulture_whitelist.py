@@ -5,6 +5,8 @@ async_unload_entry  # unused function (custom_components/pharmacies_france/__ini
 async_remove_entry  # unused function (custom_components/pharmacies_france/__init__.py:37)
 PharmacyFlow  # unused class (custom_components/pharmacies_france/config_flow.py:10)
 _.async_step_user  # unused method (custom_components/pharmacies_france/config_flow.py:13)
+_.async_step_home  # unused method (custom_components/pharmacies_france/config_flow.py:23)
+_.async_step_town  # unused method (custom_components/pharmacies_france/config_flow.py:34)
 _._async_update_data  # unused method (custom_components/pharmacies_france/coordinator.py:40)
 async_get_config_entry_diagnostics  # unused function (custom_components/pharmacies_france/diagnostics.py:6)
 PARALLEL_UPDATES  # unused variable (custom_components/pharmacies_france/sensor.py:18)

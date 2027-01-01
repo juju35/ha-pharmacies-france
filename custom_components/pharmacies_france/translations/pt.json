@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Farmácias",
+        "menu_options": {
+          "home": "Perto de casa",
+          "town": "Perto de uma localidade"
+        }
+      },
+      "home": {
+        "title": "Perto de casa",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "Perto de uma localidade",
         "data": {
           "area": "Cidade ou código postal",
           "radius": "km"

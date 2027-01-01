@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Apoteker",
+        "menu_options": {
+          "home": "Omkring hjemmet",
+          "town": "Omkring en by"
+        }
+      },
+      "home": {
+        "title": "Omkring hjemmet",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "Omkring en by",
         "data": {
           "area": "By eller postnummer",
           "radius": "km"

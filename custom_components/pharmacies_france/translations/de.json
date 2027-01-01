@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Apotheken",
+        "menu_options": {
+          "home": "Rund um das Zuhause",
+          "town": "Rund um einen Ort"
+        }
+      },
+      "home": {
+        "title": "Rund um das Zuhause",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "Rund um einen Ort",
         "data": {
           "area": "Ort oder PLZ",
           "radius": "km"
