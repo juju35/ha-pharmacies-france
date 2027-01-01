@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 - 2027-01-01
+
+### Bug fixes
+- The mini card shows the same illustrated header as the full card when folded, with its status pill, its ground bar and a round detail button. A click elsewhere folds it back.
+- Both cards: the sky goes on behind the title, the icon follows the status and stays on narrow cards, and the day is given only when the next change is not today.
+- Use an icon that exists for the sensor and the cards.
+
 ## 1.0.1 - 2027-01-01
 
 ### Bug fixes
