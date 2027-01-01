@@ -1,4 +1,4 @@
-const DEFAULTS={illustration:true,illustration_theme:"auto",zoom:true};
+const DEFAULTS={illustration:true,animations:true,illustration_theme:"auto",zoom:true};
 const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const bundles=new Map([["en",EN]]);
 const loading=new Map();

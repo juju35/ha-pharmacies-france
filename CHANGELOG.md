@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 - 2027-01-01
+
+### Features
+- **The header moves**: the green crosses beat while a pharmacy is open.
+- **`animations: false`**: stops everything that moves in one card, and keeps its states and its buttons. In YAML and in the visual editor, for the full card and the mini card. The reduced motion setting of the system stops it everywhere.
+
 ## 1.2.2 - 2027-01-01
 
 ### Bug fixes

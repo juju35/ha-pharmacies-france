@@ -10,6 +10,7 @@ on:
       - "scripts/mock.js"
       - "custom_components/**/frontend/**"
       - "scripts/screenshots.py"
+      - "scripts/gif.py"
       - ".github/workflows/screenshots.yml"
 
 # Protected main is never pushed to: the job commits the refreshed screenshots
