@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Lékárny",
+        "menu_options": {
+          "home": "Kolem domova",
+          "town": "Kolem obce"
+        }
+      },
+      "home": {
+        "title": "Kolem domova",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "Kolem obce",
         "data": {
           "area": "Obec nebo PSČ",
           "radius": "km"

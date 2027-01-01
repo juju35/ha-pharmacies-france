@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Aptiekas",
+        "menu_options": {
+          "home": "Ap mājām",
+          "town": "Ap pilsētu"
+        }
+      },
+      "home": {
+        "title": "Ap mājām",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "Ap pilsētu",
         "data": {
           "area": "Pilsēta vai pasta indekss",
           "radius": "km"

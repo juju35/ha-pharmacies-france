@@ -3,8 +3,21 @@
     "step": {
       "user": {
         "title": "Pharmacies",
+        "menu_options": {
+          "home": "Around home",
+          "town": "Around a town"
+        }
+      },
+      "home": {
+        "title": "Around home",
         "data": {
-          "area": "Town or postcode (blank for Home Assistant)",
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "Around a town",
+        "data": {
+          "area": "Town or postcode",
           "radius": "km"
         }
       },

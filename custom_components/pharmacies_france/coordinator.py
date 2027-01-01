@@ -11,8 +11,8 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import DOMAIN
-from .data import PARIS, DirectoryError, describe, directory
+from .const import CONF_PLACE, DOMAIN, HOME, HOME_RANGE_KM
+from .data import PARIS, DirectoryError, describe, directory, distance
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -37,11 +37,25 @@ class PlaceCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.expires = 0
         self.rows = None
 
+    def _search(self) -> dict[str, Any]:
+        """Where to search, and the origin of the distances.
+
+        A home entry follows the location set in Home Assistant. Distances are measured from home too around a town,
+        unless it is too far away for them to help: then from its centre.
+        """
+        data = dict(self.config_entry.data)
+        home = (self.hass.config.longitude, self.hass.config.latitude)
+        if data[CONF_PLACE].startswith(f"{HOME}_"):
+            data |= {"lon": home[0], "lat": home[1]}
+        if distance(data["lon"], data["lat"], *home) <= HOME_RANGE_KM:
+            data["origin"] = home
+        return data
+
     async def _async_update_data(self):
         if monotonic() >= self.expires:
             self.expires = monotonic() + 300
             try:
-                self.rows = await directory(self.hass, self.config_entry.data)
+                self.rows = await directory(self.hass, self._search())
             except DirectoryError as err:
                 self.rows = None
                 raise UpdateFailed(str(err)) from err

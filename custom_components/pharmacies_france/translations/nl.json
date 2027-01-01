@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Apotheken",
+        "menu_options": {
+          "home": "Rond thuis",
+          "town": "Rond een plaats"
+        }
+      },
+      "home": {
+        "title": "Rond thuis",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "Rond een plaats",
         "data": {
           "area": "Plaats of postcode",
           "radius": "km"

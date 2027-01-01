@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Lekárne",
+        "menu_options": {
+          "home": "V okolí domova",
+          "town": "V okolí obce"
+        }
+      },
+      "home": {
+        "title": "V okolí domova",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "V okolí obce",
         "data": {
           "area": "Obec alebo PSČ",
           "radius": "km"

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 - 2027-01-01
+
+### Features
+- Choose at setup between a search around home and a search around a town. A home search follows the location set in Home Assistant.
+- Measure the distances from home and list the nearest to home first, around a town too when it is within 50 km.
+
+### Bug fixes
+- On a public holiday, show the opening as unknown when the published hours say nothing of holidays, instead of applying those of an ordinary day.
+
 ## 1.0.2 - 2027-01-01
 
 ### Bug fixes
