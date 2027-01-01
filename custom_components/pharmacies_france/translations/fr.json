@@ -3,8 +3,21 @@
     "step": {
       "user": {
         "title": "Pharmacies",
+        "menu_options": {
+          "home": "Autour du domicile",
+          "town": "Autour d'une commune"
+        }
+      },
+      "home": {
+        "title": "Autour du domicile",
         "data": {
-          "area": "Commune ou code postal (vide pour Home Assistant)",
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "Autour d'une commune",
+        "data": {
+          "area": "Commune ou code postal",
           "radius": "km"
         }
       },

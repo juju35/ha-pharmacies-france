@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Gyógyszertárak",
+        "menu_options": {
+          "home": "Az otthon körül",
+          "town": "Egy település körül"
+        }
+      },
+      "home": {
+        "title": "Az otthon körül",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "Egy település körül",
         "data": {
           "area": "Város vagy irányítószám",
           "radius": "km"

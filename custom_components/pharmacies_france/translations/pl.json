@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Apteki",
+        "menu_options": {
+          "home": "W okolicy domu",
+          "town": "W okolicy miejscowości"
+        }
+      },
+      "home": {
+        "title": "W okolicy domu",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "W okolicy miejscowości",
         "data": {
           "area": "Miasto lub kod pocztowy",
           "radius": "km"

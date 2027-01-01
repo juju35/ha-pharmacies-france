@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Farmacie",
+        "menu_options": {
+          "home": "Intorno a casa",
+          "town": "Intorno a un comune"
+        }
+      },
+      "home": {
+        "title": "Intorno a casa",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "Intorno a un comune",
         "data": {
           "area": "Comune o CAP",
           "radius": "km"

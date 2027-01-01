@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Apotek",
+        "menu_options": {
+          "home": "Runt hemmet",
+          "town": "Runt en ort"
+        }
+      },
+      "home": {
+        "title": "Runt hemmet",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "Runt en ort",
         "data": {
           "area": "Ort eller postnummer",
           "radius": "km"

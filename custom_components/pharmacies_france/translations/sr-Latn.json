@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Apoteke",
+        "menu_options": {
+          "home": "U okolini doma",
+          "town": "U okolini mesta"
+        }
+      },
+      "home": {
+        "title": "U okolini doma",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "U okolini mesta",
         "data": {
           "area": "Grad ili poštanski broj",
           "radius": "km"

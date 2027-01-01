@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Farmacii",
+        "menu_options": {
+          "home": "În jurul casei",
+          "town": "În jurul unei localități"
+        }
+      },
+      "home": {
+        "title": "În jurul casei",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "În jurul unei localități",
         "data": {
           "area": "Oraș sau cod poștal",
           "radius": "km"

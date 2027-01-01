@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Lekarne",
+        "menu_options": {
+          "home": "V okolici doma",
+          "town": "V okolici kraja"
+        }
+      },
+      "home": {
+        "title": "V okolici doma",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "V okolici kraja",
         "data": {
           "area": "Kraj ali poštna številka",
           "radius": "km"

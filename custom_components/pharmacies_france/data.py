@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import math
+import re
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
@@ -70,7 +71,9 @@ def query(lon, lat, radius):
     }
 
 
-def nearby(payload, lon, lat, radius):
+def nearby(payload, lon, lat, radius, origin=None):
+    """The pharmacies within the radius of the centre, the nearest to the origin first (the centre by default)."""
+    origin = origin or (lon, lat)
     if not isinstance(payload, dict) or not isinstance(payload.get("features"), list):
         raise DirectoryError("Invalid pharmacy feed")
     if len(payload["features"]) >= 2000:
@@ -82,9 +85,9 @@ def nearby(payload, lon, lat, radius):
             props = feature["properties"]
             if not isinstance(props, dict) or not (-180 <= x <= 180 and -90 <= y <= 90):
                 continue
-            km = distance(lon, lat, x, y)
-            if km > radius:
+            if distance(lon, lat, x, y) > radius:
                 continue
+            km = distance(*origin, x, y)
             key = str(props.get("ref-FR-FINESS") or feature["id"])
             if key in found and km >= found[key]["km"]:
                 continue
@@ -111,6 +114,13 @@ def nearby(payload, lon, lat, radius):
     return sorted(found.values(), key=lambda r: r["km"])[:12]
 
 
+def unsure(hours, when):
+    """Hours that say nothing of public holidays tell nothing on such a day (24/7 holds every day)."""
+    if re.search(r"\bPH\b", hours) or hours.strip() == "24/7":
+        return False
+    return OpeningHours("PH 00:00-24:00", timezone=PARIS, country="FR").is_open(when)
+
+
 def describe(rows, now):
     locations = []
     for row in rows:
@@ -118,10 +128,12 @@ def describe(rows, now):
         if row["hours"]:
             try:
                 hours = OpeningHours(row["hours"], timezone=PARIS, country="FR")
-                if not hours.is_unknown(now):
+                if not hours.is_unknown(now) and not unsure(row["hours"], now):
                     status = "open" if hours.is_open(now) else "closed"
                     when = hours.next_change(now)
-                    change = when.isoformat() if when and when.year < 9999 else None
+                    # Not "opens tomorrow at 9:00" when tomorrow is a holiday either.
+                    known = when and when.year < 9999 and (status == "open" or not unsure(row["hours"], when))
+                    change = when.isoformat() if known else None
             except (ParserError, ValueError, TypeError, OverflowError):
                 status = change = None
         locations.append(dict(row, km=round(row["km"], 2), status=status, next_change=change))
@@ -138,4 +150,4 @@ def describe(rows, now):
 async def directory(hass, data):
     lon, lat, radius = data["lon"], data["lat"], data["radius"]
     payload = await request(hass, WFS, query(lon, lat, radius))
-    return await hass.async_add_executor_job(nearby, payload, lon, lat, radius)
+    return await hass.async_add_executor_job(nearby, payload, lon, lat, radius, data.get("origin"))

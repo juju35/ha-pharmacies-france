@@ -3,6 +3,19 @@
     "step": {
       "user": {
         "title": "Φαρμακεία",
+        "menu_options": {
+          "home": "Γύρω από το σπίτι",
+          "town": "Γύρω από μια πόλη"
+        }
+      },
+      "home": {
+        "title": "Γύρω από το σπίτι",
+        "data": {
+          "radius": "km"
+        }
+      },
+      "town": {
+        "title": "Γύρω από μια πόλη",
         "data": {
           "area": "Πόλη ή ΤΚ",
           "radius": "km"
