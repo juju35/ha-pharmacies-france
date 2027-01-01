@@ -12,18 +12,52 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/custom_components/pharmacies_france/brand/icon.png" alt="Pharmacies France" width="120"></p>
 
-<p align="center"><a href="https://buymeacoffee.com/julienstep9">Buy me a coffee</a> · <a href="https://github.com/juju35/ha-pharmacies-france">Star on GitHub</a></p>
+<p align="center"><a href="https://buymeacoffee.com/julienstep9">Buy me a coffee</a> · <a href="https://github.com/juju35/ha-pharmacies-france">Star on GitHub</a><br><a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
 
 Find nearby pharmacies, compare published hours and open contact details from Home Assistant.
+
+[![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-pharmacies-france&category=integration)
+
+| Card type | Purpose |
+|---|---|
+| `custom:pharmacies-france-card` | Compare distances, opening hours and contact details |
+| `custom:pharmacies-france-mini-card` | Show the nearest open result and expand the list |
+
+<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card.png" width="300" alt="card"><img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini.png" width="300" alt="mini"></p>
+
+## Features
+
+### Card
+
+Compare distances, opening hours and contact details.
+
+### Mini card
+
+Show the nearest open result and expand the list.
+
+## Prerequisites
+
+Home Assistant 2025.8.0 or later. Internet access is required for MagOSM and town lookup. Use a location in mainland France or Corsica.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
+### Via the Marketplace (recommended)
+
+Click the button below to add the repository directly.
+
 [![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-pharmacies-france&category=integration)
 
-After the first release, open **Settings → Marketplace → Custom repositories** and add `https://github.com/juju35/ha-pharmacies-france` as **integration**. Install **Pharmacies France** and restart Home Assistant.
+Then click **Install** and restart Home Assistant.
 
-### Manual installation
+Or manually
+
+1. Open **Settings → Marketplace → Add from link**.
+2. Enter `https://github.com/juju35/ha-pharmacies-france`.
+3. Select **Integration** and add the repository.
+4. Install the integration and restart Home Assistant.
+
+### Manual
 
 Extract the **pharmacies_france.zip** release into `config/custom_components/pharmacies_france/` and restart. For a source checkout, run `python3 scripts/build.py` from the repository root before copying `custom_components/pharmacies_france/`.
 
@@ -35,7 +69,7 @@ Add **Pharmacies France** in Settings → Devices & services. Search by commune 
 
 The nearest twelve matching records are sorted by straight-line distance. The sensor is open when at least one of those records is scheduled to be open. It is closed only when every result is known and closed. Missing hours produce unknown when no opening is confirmed. A failed download makes the sensor unavailable.
 
-## Dashboard
+### Dashboard
 
 Select the sensor in the visual editor. Use the actual entity ID assigned to the entry.
 
@@ -70,24 +104,7 @@ actions:
       message: Check the published closing time of your nearest pharmacy.
 ```
 
-## Coverage and privacy
-
-Regular opening hours are indicative. They do not identify on-call pharmacies. Confirm with the pharmacy before travelling. Holiday rules apply when specified in the published schedule. A missing accessibility or prescription tag gives no information. Data can be incomplete or outdated.
-
-[French commune search](https://geo.api.gouv.fr/) receives the town or postcode when supplied. [MagOSM](https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans-openstreetmap) receives an outward-rounded bounding box. The centre is kept locally. Directory data refreshes daily per search, with a five-minute retry delay after failure. The schedule is recalculated every minute in Europe/Paris. Requests are capped at 2,000 features and 6 MB. Reduce the radius if the area is too dense. OpenStreetMap opens only when the map link is selected.
-
-© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
-
-## Screenshots
-
-Examples with fictional data.
-
-| Light | Dark |
-|---|---|
-| ![card](https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card.png) | ![card dark](https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card-dark.png) |
-| ![mini](https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini.png) | ![mini dark](https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini-dark.png) |
-
-## Configuration options
+### Configuration options
 
 | Option | Available in |
 |---|---|
@@ -95,11 +112,28 @@ Examples with fictional data.
 | `zoom` on the mini card | Both visual editor and YAML |
 | `entity` | Both visual editor and YAML |
 
-## Development
+### Entities and diagnostics
 
-Use Python 3.14 and install `requirements_test.txt`. Run `python scripts/build.py` after modifying the card in `src/`. The generated JavaScript is ignored by Git and assembled again for releases. Run `pytest`, `node --test test/*.test.mjs`, `pre-commit run -a` and `python scripts/check_screenshots.py`. The screenshot workflow uses mock data.
+Each location creates one sensor. Dashboard users with access to it can read the public pharmacy information in its attributes. There are no custom actions, events or repairs. Download diagnostics from the integration entry to check the version and whether the entry loaded.
 
-For temporary debug logging add this to configuration.yaml and remove it after testing.
+## Screenshots
+
+Examples with fictional data.
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card.png" alt="card" width="360"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card-dark.png" alt="card dark" width="360"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini.png" alt="mini" width="360"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini-dark.png" alt="mini dark" width="360"> |
+
+## How it works
+
+Regular opening hours are indicative. They do not identify on-call pharmacies. Confirm with the pharmacy before travelling. Holiday rules apply when specified in the published schedule. A missing accessibility or prescription tag gives no information. Data can be incomplete or outdated.
+
+[French commune search](https://geo.api.gouv.fr/) receives the town or postcode when supplied. [MagOSM](https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans-openstreetmap) receives an outward-rounded bounding box. The centre is kept locally. Directory data refreshes daily per search, with a five-minute retry delay after failure. The schedule is recalculated every minute in Europe/Paris. Requests are capped at 2,000 features and 6 MB. Reduce the radius if the area is too dense. OpenStreetMap opens only when the map link is selected.
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+To debug, add this to `configuration.yaml` and remove it after testing.
 
 ```yaml
 logger:
@@ -107,11 +141,31 @@ logger:
     custom_components.pharmacies_france: debug
 ```
 
+## Development
+
+Use Python 3.14 and install `requirements_test.txt`. Run `python scripts/build.py` after modifying the card in `src/`. The generated JavaScript is ignored by Git and assembled again for releases. Run `pytest`, `node --test test/*.test.mjs`, `pre-commit run -a` and `python scripts/check_screenshots.py`. The screenshot workflow uses mock data.
+
+```bash
+python -m pip install -r requirements_test.txt
+python scripts/build.py
+python -m pytest
+node --test test/*.test.mjs
+python scripts/check_screenshots.py
+```
+
+The Screenshots workflow renders the compiled cards with fictional data and commits the results to the pull request through the GitHub App.
+
 [Report an issue](https://github.com/juju35/ha-pharmacies-france/issues) · [Discussions](https://github.com/juju35/homeassistant-projects/discussions)
+
+### Releasing
+
+1. Update `custom_components/pharmacies_france/manifest.json` and `VERSION` in `const.py` together.
+2. Add a dated section to [CHANGELOG.md](https://github.com/juju35/ha-pharmacies-france/blob/main/CHANGELOG.md). Run `python scripts/build.py` to derive the card version from the manifest.
+3. Merge the reviewed change after validation. Run **Actions → Release → Run workflow** on `main` and verify the attached `pharmacies_france.zip`.
 
 ## Translations
 
-Home Assistant loads translations for setup and dashboard controls in 22 languages. Published names and source data retain their original wording.
+Setup and dashboard controls follow the language of Home Assistant in 22 languages. Published names and source data retain their original wording.
 
 | Language | Code |
 |---|---|
