@@ -69,3 +69,12 @@ details p{margin:8px 0}
 .wd .h{display:flex;flex-wrap:wrap;gap:0 14px}.wd .h>span{white-space:nowrap}
 .wd .why{grid-column:1/-1;font-size:12px;line-height:16px;font-weight:500;color:color-mix(in srgb,var(--warning-color,#ffa600) 55%,var(--ink))}
 @container(max-width:279px){.wd{grid-template-columns:minmax(0,1fr)}.wd .h>span{white-space:normal}}
+/* The crosses beat while a pharmacy is open. Their glow is only there while they do. */
+.glow{opacity:0}.cross{transform-origin:278.5px 29px}.cross.small{transform-origin:354px 50px}
+@media (prefers-reduced-motion: no-preference) {
+  .lit .cross{animation:pf-cross 4s ease-in-out infinite}
+  .lit .small{animation-delay:.3s}
+  .lit .glow{animation:pf-glow 4s ease-in-out infinite}
+}
+@keyframes pf-cross{0%,28%,64%,100%{transform:none}14%{transform:scaleX(.1)}50%,78%{transform:scale(1.12)}}
+@keyframes pf-glow{0%,28%,64%,100%{opacity:0}50%,78%{opacity:.38}}

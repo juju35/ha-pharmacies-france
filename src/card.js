@@ -99,7 +99,8 @@ class PharmacyCard extends Shell{
    level:now.level
   };
   let scene=SCENE;
-  if(!rows.some(r=>r.status==='open'))scene=scene.replaceAll('#1bbb84','#869d99').replaceAll('#b2ffce','#c3d4d0');
+  if(rows.some(r=>r.status==='open'))scene=scene.replace('<svg ','<svg class="lit" ');
+  else scene=scene.replaceAll('#1bbb84','#869d99').replaceAll('#b2ffce','#c3d4d0');
   const head=header(this.cfg,t,info,this.mini,this.expanded,scene);
   const select=['all','open','accessible'].map(k=>`<option value="${k}" ${k===this.filter?'selected':''}>${esc(k==='accessible'?t.access:t[k])}</option>`).join('');
   // On-call pharmacies: above the list when none is open, under it otherwise.

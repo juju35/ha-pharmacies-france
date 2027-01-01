@@ -129,6 +129,7 @@ type: custom:pharmacies-france-card
 entity: sensor.home_5_km
 title: Pharmacies
 illustration: true
+animations: true
 illustration_theme: auto
 ```
 
@@ -137,6 +138,7 @@ type: custom:pharmacies-france-mini-card
 entity: sensor.home_5_km
 title: Pharmacies
 illustration: true
+animations: true
 illustration_theme: auto
 zoom: true
 ```
@@ -148,6 +150,7 @@ zoom: true
 | `entity` | both | — | Sensor of the search to show. Required |
 | `title` | both | Pharmacies (translated) | Card title |
 | `illustration` | both | `true` | Illustrated header; `false` keeps the classic header (icon, title, status pill) |
+| `animations` | both | `true` | The green crosses beat while a pharmacy is open. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | Day or night look of the illustrated header: `auto` (night with a dark Home Assistant theme), `day` or `night` |
 | `zoom` | mini | `true` | Detail button at the top right of the mini card: it unfolds the full card |
 
@@ -228,6 +231,12 @@ Classic header (`illustration: false`):
 | Light | Dark |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini-classic.png" alt="mini card, classic header" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini-classic-dark.png" alt="mini card, classic header, dark theme" width="400"> |
+
+### Animations
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/crosses.gif" alt="the crosses beat while a pharmacy is open, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/crosses-dark.gif" alt="the crosses beat while a pharmacy is open, dark" width="380"> |
 
 ## How it works
 

@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 
+from gif import record_gif
 from playwright.sync_api import sync_playwright
 
 root = next(Path("custom_components").glob("*/manifest.json")).parent
@@ -48,5 +49,7 @@ with sync_playwright() as pw:
                 assert page.locator("section").count()
                 page.mouse.move(0, 1199)
             name = mode + ("-dark" if dark else "")
-            page.locator("main").screenshot(path=f"screenshots/{name}.png")
+            page.locator("main").screenshot(path=f"screenshots/{name}.png", animations="disabled")
+            if mode == "card":
+                record_gif(page, f"{slug}-card", "crosses" + ("-dark" if dark else ""), 4000)
     browser.close()
