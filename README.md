@@ -12,80 +12,165 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/custom_components/pharmacies_france/brand/icon.png" alt="Pharmacies France" width="120"></p>
 
-<p align="center"><a href="https://buymeacoffee.com/julienstep9">Buy me a coffee</a> · <a href="https://github.com/juju35/ha-pharmacies-france">Star on GitHub</a><br><a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-pharmacies-france">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
 
-Find nearby pharmacies, compare published hours and open contact details from Home Assistant.
+Home Assistant integration that answers **"which pharmacy is open near home?"** in mainland France and Corsica: the pharmacies of [OpenStreetMap](https://www.openstreetmap.org), read through [MagOSM](https://magosm.magellium.com), with Lovelace cards included. The nearest first, with its distance, its published hours, its phone number and the way there.
 
-[![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-pharmacies-france&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-pharmacies-france&category=integration)
 
-| Card type | Purpose |
+| Card | Type | What it shows |
+|---|---|---|
+| [Pharmacies France](#card) | `custom:pharmacies-france-card` | The pharmacies around, the nearest first, with their hours, contact details and filters |
+| [Pharmacies France Mini](#mini-card) | `custom:pharmacies-france-mini-card` | The nearest open pharmacy and until when, with a detail button to the full card |
+
+| Card | Mini card |
 |---|---|
-| `custom:pharmacies-france-card` | Compare distances, opening hours and contact details |
-| `custom:pharmacies-france-mini-card` | Show the nearest open result and expand the list |
-
-<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card.png" width="300" alt="card"><img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini.png" width="300" alt="mini"></p>
+| <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card.png" alt="The pharmacies around" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini.png" alt="The nearest open pharmacy" width="400"> |
 
 ## Features
 
-### Card
+- **Around home or around a town**: the location set in Home Assistant, or a commune found by its name or its postcode, within 1 to 20 km
+- **Sorted by distance from home**, around a town too; for a town more than 50 km from home, distances are measured from its centre
+- **Open, closing soon, closed or unknown**, read again every minute from the published hours, with the next change: *until 19:30*, *opens Wed 08:30*
+- **Public holidays**: when the published hours say nothing of them, the opening is shown as unknown, never as open
+- **Details** of a pharmacy, unfolded at a tap: address, hours, wheelchair access, prescription dispensing, phone, website and map
+- **Filters**: all, open, or with wheelchair access
+- **Favourite**: a star puts a pharmacy first, in this browser
+- **Illustrated header** on both cards: a pharmacy in its street, its cross lit when one is open around; night with a dark theme, `illustration: false` for the classic header
+- **Header icon and status pill** in the colour of the state: green open, amber closing soon, grey closed or unknown
+- **Detail button** on the mini card (top right): it unfolds the full card; a click anywhere outside brings the compact view back
+- **A sensor per search**, for your automations: open or closed, how many are open, the next closing
+- `custom:pharmacies-france-card` and `custom:pharmacies-france-mini-card`, **shipped with the integration** and loaded automatically, with a visual editor
+- **No account, no key**. Several places can be followed
+- English, French, German, Spanish, Serbian (Cyrillic and Latin), Italian, Dutch, European Portuguese, Polish, Romanian, Danish, Swedish, Bulgarian, Russian, Ukrainian, Hungarian, Slovak, Czech, Slovenian, Latvian and Greek
 
-Compare distances, opening hours and contact details.
-
-### Mini card
-
-Show the nearest open result and expand the list.
+> [!NOTE]
+> **On-call pharmacies are not listed**: the hours are the regular ones, as OpenStreetMap contributors published them. They can be missing or out of date. Call the pharmacy before you leave.
 
 ## Prerequisites
 
-Home Assistant 2025.8.0 or later. Internet access is required for MagOSM and town lookup. Use a location in mainland France or Corsica.
+- Home Assistant 2025.8 or later
+- A place in mainland France or Corsica
+- An Internet connection: the directory is read once a day
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Via the Marketplace (recommended)
 
-Click the button below to add the repository directly.
+Click the button below to add the repository directly:
 
 [![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-pharmacies-france&category=integration)
 
 Then click **Install** and restart Home Assistant.
 
-Or manually
+Or manually:
 
-1. Open **Settings → Marketplace → Add from link**.
-2. Enter `https://github.com/juju35/ha-pharmacies-france`.
-3. Select **Integration** and add the repository.
-4. Install the integration and restart Home Assistant.
+1. Open **Settings → Marketplace → Add from link** (top right; this needs a GitHub account connected)
+2. Add `https://github.com/juju35/ha-pharmacies-france` — Type: **Integration**
+3. Open **Pharmacies France** and click **Install**
+4. Restart Home Assistant
+
+The cards are **part of the integration**: at startup they are added to the dashboard resources (`/pharmacies_france/pharmacies-france-card.js`, module). After an install or an update, restart Home Assistant and refresh the browser (clear the companion app cache if needed).
+
+If your dashboards are in YAML mode, the cards are loaded on every page without going through the resources.
 
 ### Manual
 
-Extract the **pharmacies_france.zip** release into `config/custom_components/pharmacies_france/` and restart. For a source checkout, run `python3 scripts/build.py` from the repository root before copying `custom_components/pharmacies_france/`.
-
+1. Download `pharmacies_france.zip` from the [latest release](https://github.com/juju35/ha-pharmacies-france/releases/latest) (the repository alone does not hold the built cards)
+2. Unzip it into `/config/custom_components/pharmacies_france/`
+3. Restart Home Assistant
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
-Add **Pharmacies France** in Settings → Devices & services. Choose **Around home** to search near the location set in Home Assistant, or **Around a town** to search by commune or postcode. Choose a radius of 1–20 km. Distances are measured from home and the nearest pharmacy comes first. For a town more than 50 km from home, they are measured from its centre. Use one entry per search. This release targets metropolitan France, including Corsica.
+### Integration
 
-The nearest twelve matching records are sorted by straight-line distance. The sensor is open when at least one of those records is scheduled to be open. It is closed only when every result is known and closed. Missing hours produce unknown when no opening is confirmed. A failed download makes the sensor unavailable.
+[![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=pharmacies_france)
 
-### Dashboard
+1. **Settings → Devices & services → Add integration → Pharmacies France**
+2. Choose **Around home**, or **Around a town** and type its name or its postcode
+3. Choose the radius, from 1 to 20 km (5 by default), and for a town pick the right one in the list
 
-Select the sensor in the visual editor. Use the actual entity ID assigned to the entry.
+Add the integration again to follow another place. A search keeps the twelve nearest pharmacies.
+
+### Card types
+
+| Card | Type |
+|---|---|
+| Pharmacies France | `custom:pharmacies-france-card` |
+| Pharmacies France Mini | `custom:pharmacies-france-mini-card` |
+
+### Visual editor
+
+Edit a dashboard, click **Add card** and search for **Pharmacies France** or **Pharmacies France Mini**. The first search is preselected. Every option is in the editor, and options left at their default are kept out of the generated YAML.
+
+### Minimal
+
+Replace the entity with the one of your search.
 
 ```yaml
 type: custom:pharmacies-france-card
-entity: sensor.brest_5_km
+entity: sensor.home_5_km
+```
+
+```yaml
+type: custom:pharmacies-france-mini-card
+entity: sensor.home_5_km
+```
+
+### Full options
+
+```yaml
+type: custom:pharmacies-france-card
+entity: sensor.home_5_km
 title: Pharmacies
 illustration: true
 illustration_theme: auto
 ```
 
-Use `custom:pharmacies-france-mini-card` for the nearest open result and an expand button. Set `zoom: false` to hide it. Both editors support title, entity, illustration and auto/day/night. Filter by scheduled opening or wheelchair access. Expand a row for hours, published services, phone and directions. A star pins a favourite in this browser only.
+```yaml
+type: custom:pharmacies-france-mini-card
+entity: sensor.home_5_km
+title: Pharmacies
+illustration: true
+illustration_theme: auto
+zoom: true
+```
 
-### Optional reminder
+### Options reference
 
-The sensor exposes `open_count`, `locations` and `next_closing` for the nearest scheduled open result. Replace the entity ID in this example. Home Assistant creates a persistent notification only when the scheduled closing time is 30 minutes away.
+| Option | Card | Default | Description |
+|---|---|---|---|
+| `entity` | both | — | Sensor of the search to show. Required |
+| `title` | both | Pharmacies (translated) | Card title |
+| `illustration` | both | `true` | Illustrated header; `false` keeps the classic header (icon, title, status pill) |
+| `illustration_theme` | both | `auto` | Day or night look of the illustrated header: `auto` (night with a dark Home Assistant theme), `day` or `night` |
+| `zoom` | mini | `true` | Detail button at the top right of the mini card: it unfolds the full card |
+
+### Entities
+
+One sensor per search, named after it: `sensor.home_5_km` for a search of 5 km around a home called *Home*.
+
+| State | Meaning |
+|---|---|
+| `open` | At least one pharmacy is open |
+| `closed` | The hours of all of them are known, and all are closed |
+| `unknown` | None is known to be open, and the hours of some are unknown |
+| `unavailable` | The directory could not be read |
+
+| Attribute | What it gives |
+|---|---|
+| `open_count` | How many are open |
+| `next_closing` | When the nearest open one closes |
+| `locations` | The pharmacies, the nearest first: `name`, `km`, `status`, `next_change`, `hours`, `address`, `phone`, `website`, `lat`, `lon`, `wheelchair`, `dispensing` |
+
+The attributes are kept out of the history. There is no action, event or repair.
+
+### Automation
+
+A notification 30 minutes before the nearest open pharmacy closes:
 
 ```yaml
 alias: Pharmacy reminder
@@ -104,36 +189,56 @@ actions:
       message: Check the published closing time of your nearest pharmacy.
 ```
 
-### Configuration options
+### Diagnostics
 
-| Option | Available in |
-|---|---|
-| `title`, `illustration`, `illustration_theme` | Both visual editor and YAML |
-| `zoom` on the mini card | Both visual editor and YAML |
-| `entity` | Both visual editor and YAML |
-
-### Entities and diagnostics
-
-Each location creates one sensor. Dashboard users with access to it can read the public pharmacy information in its attributes. There are no custom actions, events or repairs. Download diagnostics from the integration entry to check the version and whether the entry loaded.
+**Settings → Devices & services → Pharmacies France → ⋮ → Download diagnostics** gives the version and whether the entry is loaded. No location is in it: the file can be attached to an issue.
 
 ## Screenshots
 
-Examples with fictional data.
+With fictional data.
+
+### Card
 
 | Light | Dark |
 |---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card.png" alt="card" width="360"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card-dark.png" alt="card dark" width="360"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini.png" alt="mini" width="360"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini-dark.png" alt="mini dark" width="360"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card.png" alt="the card" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card-dark.png" alt="the card, dark theme" width="400"> |
+
+### Mini card
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini.png" alt="mini card" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini-dark.png" alt="mini card, dark theme" width="400"> |
+
+Unfolded with its detail button (top right; click it again or anywhere outside the card to go back):
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini-zoom.png" alt="mini card unfolded" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini-zoom-dark.png" alt="mini card unfolded, dark theme" width="400"> |
+
+Classic header (`illustration: false`):
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini-classic.png" alt="mini card, classic header" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/mini-classic-dark.png" alt="mini card, classic header, dark theme" width="400"> |
 
 ## How it works
 
-Regular opening hours are indicative. They do not identify on-call pharmacies. Confirm with the pharmacy before travelling. Holiday rules apply when specified in the published schedule. Otherwise the opening is unknown on a public holiday. A missing accessibility or prescription tag gives no information. Data can be incomplete or outdated.
+- **Directory**: read once a day for each search. After a failure, it is asked again after 5 minutes at the earliest.
+- **Hours**: computed on your Home Assistant every minute, in French time, from the `opening_hours` published in OpenStreetMap. Hours that are missing or cannot be read give an unknown opening, never a closed one.
+- **Public holidays**: the national ones. Hours with a holiday rule (`PH`) and pharmacies open 24/7 are followed as published.
+- **Distances** are as the crow flies.
+- **Wheelchair access and prescriptions**: shown only when published. Nothing shown says nothing about them.
+- **Around a big city**, an area with more than 2,000 pharmacies is refused: choose a smaller radius.
 
-[French commune search](https://geo.api.gouv.fr/) receives the town or postcode when supplied. [MagOSM](https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans-openstreetmap) receives an outward-rounded bounding box. The centre is kept locally. Directory data refreshes daily per search, with a five-minute retry delay after failure. The schedule is recalculated every minute in Europe/Paris. Requests are capped at 2,000 features and 6 MB. Reduce the radius if the area is too dense. OpenStreetMap opens only when the map link is selected.
+What is sent, and to whom:
 
-© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+| Service | What it receives |
+|---|---|
+| [MagOSM](https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans-openstreetmap) | The area to search, widened to the next tenth of a degree, never your exact location |
+| [geo.api.gouv.fr](https://geo.api.gouv.fr/) | The name or postcode of the town, at setup |
+| [OpenStreetMap](https://www.openstreetmap.org) | Nothing, until you open the map of a pharmacy |
 
-To debug, add this to `configuration.yaml` and remove it after testing.
+To debug:
 
 ```yaml
 logger:
@@ -143,29 +248,29 @@ logger:
 
 ## Development
 
-Use Python 3.14 and install `requirements_test.txt`. Run `python scripts/build.py` after modifying the card in `src/`. The generated JavaScript is ignored by Git and assembled again for releases. Run `pytest`, `node --test test/*.test.mjs`, `pre-commit run -a` and `python scripts/check_screenshots.py`. The screenshot workflow uses mock data.
-
 ```bash
-python -m pip install -r requirements_test.txt
-python scripts/build.py
-python -m pytest
-node --test test/*.test.mjs
-python scripts/check_screenshots.py
+python -m pip install -r requirements_test.txt  # Python 3.14
+python scripts/build.py                         # assembles src/ into the frontend/ folder of the integration
+python -m pytest                                # integration tests
+node --test test/*.test.mjs                     # card tests
+pre-commit run -a                               # linters
 ```
 
-The Screenshots workflow renders the compiled cards with fictional data and commits the results to the pull request through the GitHub App.
+The cards are in `src/`: `card.js` (both cards), `common.js` (header, redraw, languages), `editor.js`, `picker.js`, `style.css`, `scene.svg` and the English texts in `en.json`. The other languages are in `custom_components/pharmacies_france/frontend/`, loaded on demand.
 
-[Report an issue](https://github.com/juju35/ha-pharmacies-france/issues) · [Discussions](https://github.com/juju35/homeassistant-projects/discussions)
+The built card is not committed: CI builds it on every push, and the release workflow puts it, minified, in the zip the Marketplace installs.
+
+The **Screenshots** workflow renders the cards with fictional data on each pull request that changes them, and commits the captures to its branch.
 
 ### Releasing
 
-1. Update `custom_components/pharmacies_france/manifest.json` and `VERSION` in `const.py` together.
-2. Add a dated section to [CHANGELOG.md](https://github.com/juju35/ha-pharmacies-france/blob/main/CHANGELOG.md). Run `python scripts/build.py` to derive the card version from the manifest.
-3. Merge the reviewed change after validation. Run **Actions → Release → Run workflow** on `main` and verify the attached `pharmacies_france.zip`.
+1. Bump `version` in `custom_components/pharmacies_france/manifest.json` and `VERSION` in `const.py` (the card takes the one of the manifest)
+2. Add a `## <version>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-pharmacies-france/blob/main/CHANGELOG.md)
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`): it creates the tag and the GitHub release with the changelog section as notes, and attaches `pharmacies_france.zip`
 
 ## Translations
 
-Setup and dashboard controls follow the language of Home Assistant in 22 languages. Published names and source data retain their original wording.
+The setup and the cards follow the language of Home Assistant. Currently supported:
 
 | Language | Code |
 |---|---|
@@ -177,22 +282,26 @@ Setup and dashboard controls follow the language of Home Assistant in 22 languag
 | Nederlands | `nl` |
 | Português (Portugal) | `pt` |
 | Polski | `pl` |
-| Serbian (Cyrillic) | `sr` |
-| Serbian (Latin) | `sr-Latn` |
-| Romanian | `ro` |
-| Danish | `da` |
-| Swedish | `sv` |
-| Bulgarian | `bg` |
-| Russian | `ru` |
-| Ukrainian | `uk` |
-| Hungarian | `hu` |
-| Slovak | `sk` |
-| Czech | `cs` |
-| Slovenian | `sl` |
-| Latvian | `lv` |
-| Greek | `el` |
+| Српски | `sr` |
+| Srpski (latinica) | `sr-Latn` |
+| Română | `ro` |
+| Dansk | `da` |
+| Svenska | `sv` |
+| Български | `bg` |
+| Русский | `ru` |
+| Українська | `uk` |
+| Magyar | `hu` |
+| Slovenčina | `sk` |
+| Čeština | `cs` |
+| Slovenščina | `sl` |
+| Latviešu | `lv` |
+| Ελληνικά | `el` |
 
 Contributions for additional languages are welcome!
+
+## Credits
+
+Data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the [ODbL](https://opendatacommons.org/licenses/odbl/) licence, published by [MagOSM](https://magosm.magellium.com) (Magellium).
 
 ## License
 
