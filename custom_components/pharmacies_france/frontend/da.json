@@ -28,7 +28,5 @@
   "empty": "Ingen resultater.",
   "holiday": "Helligdag",
   "holiday_hours": "åbningstider ikke oplyst",
-  "missing": "Entitet ikke fundet",
-  "duty": "Vagtapotek",
-  "duty_short": "Vagt"
+  "missing": "Entitet ikke fundet"
 }

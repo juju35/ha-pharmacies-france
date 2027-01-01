@@ -36,7 +36,6 @@ Home Assistant integration that answers **"which pharmacy is open near home?"** 
 - **Public holidays**: when the published hours say nothing of them, the cards say so, and never show the pharmacy as open
 - **Details** of a pharmacy, unfolded at a tap: address, hours, wheelchair access, prescription dispensing, phone, website and map
 - **Open ones never hidden**: in the evening or on a Sunday, an open pharmacy is listed even when many closed ones are nearer
-- **On-call service** when none is open: 3237 (€0.35/min) and its free website [3237.fr](https://www.3237.fr)
 - **Filters**: all, open, or with wheelchair access
 - **Favourite**: a star puts a pharmacy first, in this browser
 - **Illustrated header** on both cards: a pharmacy in its street, its cross lit when one is open around; night with a dark theme, `illustration: false` for the classic header
@@ -48,7 +47,7 @@ Home Assistant integration that answers **"which pharmacy is open near home?"** 
 - English, French, German, Spanish, Serbian (Cyrillic and Latin), Italian, Dutch, European Portuguese, Polish, Romanian, Danish, Swedish, Bulgarian, Russian, Ukrainian, Hungarian, Slovak, Czech, Slovenian, Latvian and Greek
 
 > [!NOTE]
-> **On-call pharmacies are not listed**: the hours are the regular ones, as OpenStreetMap contributors published them. They can be missing or out of date. Call the pharmacy before you leave. The 3237 service does not cover every department: elsewhere, the door of a closed pharmacy tells the one on call.
+> **On-call pharmacies are not listed**: the hours are the regular ones, as OpenStreetMap contributors published them. They can be missing or out of date. Call the pharmacy before you leave. The door of a closed pharmacy tells the one on call.
 
 ## Prerequisites
 

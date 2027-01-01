@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 - 2027-01-01
+
+### Bug fixes
+- Cards: remove the on-call service added in 1.2.0, a private and paid one.
+
 ## 1.2.0 - 2027-01-01
 
 ### Features

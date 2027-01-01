@@ -28,7 +28,5 @@
   "empty": "No matching location.",
   "holiday": "Public holiday",
   "holiday_hours": "hours not published",
-  "missing": "Entity not found",
-  "duty": "On-call pharmacy",
-  "duty_short": "On call"
+  "missing": "Entity not found"
 }
