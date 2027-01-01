@@ -135,4 +135,5 @@ def test_public_holidays(hours, when, status, change):
     """Hours silent on public holidays are unknown on such a day."""
     row = describe([{"hours": hours, "km": 1}], datetime(*when, tzinfo=PARIS))["locations"][0]
     assert row["status"] == status
+    assert row["holiday"] is (status is None)
     assert (row["next_change"] or "")[:16] == (change or "")

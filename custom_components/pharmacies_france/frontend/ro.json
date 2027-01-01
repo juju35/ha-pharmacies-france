@@ -25,5 +25,8 @@
   "unknown": "Necunoscut",
   "rx": "Cu rețetă",
   "note": "Doar program obișnuit.",
-  "empty": "Niciun rezultat."
+  "empty": "Niciun rezultat.",
+  "holiday": "Sărbătoare legală",
+  "holiday_hours": "program nepublicat",
+  "missing": "Entitatea nu a fost găsită"
 }

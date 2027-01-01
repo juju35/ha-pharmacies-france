@@ -37,10 +37,10 @@ test("the folded mini card keeps the illustrated header, its pill and its ground
  const article={querySelector(){return null},querySelectorAll(){return []},addEventListener(){},set innerHTML(value){this.html=value}};
  class Element{attachShadow(){this.shadowRoot={querySelector:()=>article};return this.shadowRoot}}
  runInNewContext(source,{HTMLElement:Element,window:{},document:{},customElements:{define:(k,v)=>types.set(k,v),get:k=>types.get(k)},console});
- const draw=(attributes,config={})=>{
+ const draw=(attributes,config={},states)=>{
   const el=new (types.get("pharmacies-france-mini-card"))();
   el.setConfig({entity:"sensor.demo",...config});
-  el.hass={language:"en",states:{"sensor.demo":{state:"open",attributes:{locations:attributes}}}};
+  el.hass={language:"en",states:states??{"sensor.demo":{state:"open",attributes:{locations:attributes}}}};
   return article.html;
  };
  const html=draw([{id:"1",name:"Test pharmacy",km:.31,status:"open",next_change:"2030-01-08T19:30:00+01:00"}]);
@@ -48,5 +48,8 @@ test("the folded mini card keeps the illustrated header, its pill and its ground
  assert.ok(!html.includes("<section>"));
  assert.ok(!/ d="(undefined)?"/.test(html));
  assert.ok(draw([{id:"1",name:"Test",km:1,status:null}]).includes("s-idle"));
+ assert.ok(draw([{id:"1",name:"Test",km:1,status:null,holiday:true}]).includes("Public holiday · hours not published"));
+ const gone=draw([],{},{});
+ for(const part of ["s-alert","Entity not found","sensor.demo"])assert.ok(gone.includes(part),part);
  assert.ok(!draw([],{illustration:false}).includes('class="scene"'));
 });

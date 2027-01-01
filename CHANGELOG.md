@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 - 2027-01-01
+
+### Bug fixes
+- Cards: say when the entity does not exist, with its name, instead of an unknown opening.
+- Cards: on a public holiday, say that the holiday hours are not published instead of an unknown opening. Each pharmacy of the `locations` attribute tells it with `holiday`.
+
 ## 1.1.0 - 2027-01-01
 
 ### Features

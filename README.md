@@ -33,7 +33,7 @@ Home Assistant integration that answers **"which pharmacy is open near home?"** 
 - **Around home or around a town**: the location set in Home Assistant, or a commune found by its name or its postcode, within 1 to 20 km
 - **Sorted by distance from home**, around a town too; for a town more than 50 km from home, distances are measured from its centre
 - **Open, closing soon, closed or unknown**, read again every minute from the published hours, with the next change: *until 19:30*, *opens Wed 08:30*
-- **Public holidays**: when the published hours say nothing of them, the opening is shown as unknown, never as open
+- **Public holidays**: when the published hours say nothing of them, the cards say so, and never show the pharmacy as open
 - **Details** of a pharmacy, unfolded at a tap: address, hours, wheelchair access, prescription dispensing, phone, website and map
 - **Filters**: all, open, or with wheelchair access
 - **Favourite**: a star puts a pharmacy first, in this browser
@@ -164,7 +164,7 @@ One sensor per search, named after it: `sensor.home_5_km` for a search of 5 km a
 |---|---|
 | `open_count` | How many are open |
 | `next_closing` | When the nearest open one closes |
-| `locations` | The pharmacies, the nearest first: `name`, `km`, `status`, `next_change`, `hours`, `address`, `phone`, `website`, `lat`, `lon`, `wheelchair`, `dispensing` |
+| `locations` | The pharmacies, the nearest first: `name`, `km`, `status`, `next_change`, `hours`, `address`, `phone`, `website`, `lat`, `lon`, `wheelchair`, `dispensing`, and `holiday` (true on a public holiday the hours say nothing of) |
 
 The attributes are kept out of the history. There is no action, event or repair.
 

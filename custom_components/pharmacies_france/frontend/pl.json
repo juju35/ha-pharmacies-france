@@ -25,5 +25,8 @@
   "unknown": "Nieznane",
   "rx": "Na receptę",
   "note": "Zwykłe godziny bez dyżurów.",
-  "empty": "Brak wyników."
+  "empty": "Brak wyników.",
+  "holiday": "Święto",
+  "holiday_hours": "godziny nieopublikowane",
+  "missing": "Nie znaleziono encji"
 }

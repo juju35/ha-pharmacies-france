@@ -25,5 +25,8 @@
   "unknown": "Onbekend",
   "rx": "Op recept",
   "note": "Gewone uren zonder wachtdienst.",
-  "empty": "Geen resultaten."
+  "empty": "Geen resultaten.",
+  "holiday": "Feestdag",
+  "holiday_hours": "openingstijden niet gepubliceerd",
+  "missing": "Entiteit niet gevonden"
 }

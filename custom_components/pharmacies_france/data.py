@@ -125,10 +125,12 @@ def describe(rows, now):
     locations = []
     for row in rows:
         status = change = None
+        holiday = False
         if row["hours"]:
             try:
                 hours = OpeningHours(row["hours"], timezone=PARIS, country="FR")
-                if not hours.is_unknown(now) and not unsure(row["hours"], now):
+                holiday = unsure(row["hours"], now)
+                if not holiday and not hours.is_unknown(now):
                     status = "open" if hours.is_open(now) else "closed"
                     when = hours.next_change(now)
                     # Not "opens tomorrow at 9:00" when tomorrow is a holiday either.
@@ -136,7 +138,7 @@ def describe(rows, now):
                     change = when.isoformat() if known else None
             except (ParserError, ValueError, TypeError, OverflowError):
                 status = change = None
-        locations.append(dict(row, km=round(row["km"], 2), status=status, next_change=change))
+        locations.append(dict(row, km=round(row["km"], 2), status=status, next_change=change, holiday=holiday))
     opened = [r for r in locations if r["status"] == "open"]
     known = locations and all(r["status"] for r in locations)
     return {

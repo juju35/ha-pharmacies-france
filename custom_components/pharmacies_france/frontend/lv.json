@@ -25,5 +25,8 @@
   "unknown": "Nav zināms",
   "rx": "Ar recepti",
   "note": "Tikai parastais darba laiks.",
-  "empty": "Nav rezultātu."
+  "empty": "Nav rezultātu.",
+  "holiday": "Svētku diena",
+  "holiday_hours": "darba laiks nav publicēts",
+  "missing": "Entītija nav atrasta"
 }

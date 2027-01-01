@@ -38,6 +38,7 @@ class PharmacyCard extends Shell{
    const formatted=time.toLocaleString(this.h.language,{...weekday,hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});
    when=(r.status==='open'?t.until:t.reopens).replace('{time}',formatted);
   }
+  if(r.holiday&&!r.status)return {state:t.holiday,when:t.holiday_hours,level:'idle'};
   return {closing,state,when,level:closing?'warn':r.status==='open'?'ok':'idle'};
  }
  km(r){return `${Number(r.km).toLocaleString(this.h.language)} km`}
@@ -64,11 +65,13 @@ class PharmacyCard extends Shell{
   items.sort((a,b)=>Number(b.id===this.favourite)-Number(a.id===this.favourite));
   const top=items.find(r=>r.status==='open')||items[0];
   const brief=this.mini&&!this.expanded;
-  const now=top?this.hours(top,t):{state:t.unknown,when:'',level:'idle'};
+  // Nothing to say while Home Assistant starts: its entities are not all there yet.
+  const missing=!entity&&(this.h.config?.state||'RUNNING')==='RUNNING';
+  const now=missing?{state:t.missing,when:'',level:'alert'}:top?this.hours(top,t):{state:t.unknown,when:'',level:'idle'};
   const info={
    title:this.cfg.title||t.title,
-   lines:brief&&top?[top.name,this.km(top)]:[entity?.attributes?.friendly_name||t.unknown],
-   pill:brief&&now.when?(top.status==='open'?`${now.state} · ${now.when}`:now.when):now.state,
+   lines:missing?[this.cfg.entity]:brief&&top?[top.name,this.km(top)]:[entity?.attributes?.friendly_name||t.unknown],
+   pill:brief&&now.when?(top.status==='closed'?now.when:`${now.state} · ${now.when}`):now.state,
    level:now.level
   };
   let scene=SCENE;
@@ -76,7 +79,7 @@ class PharmacyCard extends Shell{
   const head=header(this.cfg,t,info,this.mini,this.expanded,scene);
   const select=['all','open','accessible'].map(k=>`<option value="${k}" ${k===this.filter?'selected':''}>${esc(k==='accessible'?t.access:t[k])}</option>`).join('');
   this.fill(head+(brief?'':`<section><div class="flex"><b>${esc(t.near)} · ${items.length}</b><select aria-label="${esc(t.near)}">${select}</select></div>
-  ${items.map(r=>this.row(r,t)).join('')||`<p>${esc(!entity||entity.state==='unavailable'?t.unknown:t.empty)}</p>`}
+  ${items.map(r=>this.row(r,t)).join('')||`<p>${esc(missing?`${t.missing}: ${this.cfg.entity}`:!entity||entity.state==='unavailable'?t.unknown:t.empty)}</p>`}
   <p><small>${esc(t.note)}</small></p><small>${link(SOURCE,'MagOSM')} · © OpenStreetMap</small></section>`));
  }
 }

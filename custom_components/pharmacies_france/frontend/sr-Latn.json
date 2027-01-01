@@ -25,5 +25,8 @@
   "unknown": "Nepoznato",
   "rx": "Na recept",
   "note": "Samo redovno radno vreme.",
-  "empty": "Nema rezultata."
+  "empty": "Nema rezultata.",
+  "holiday": "Praznik",
+  "holiday_hours": "radno vreme nije objavljeno",
+  "missing": "Entitet nije pronađen"
 }

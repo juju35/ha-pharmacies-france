@@ -25,5 +25,8 @@
   "unknown": "Neznáme",
   "rx": "Na predpis",
   "note": "Len bežné otváracie hodiny.",
-  "empty": "Žiadne výsledky."
+  "empty": "Žiadne výsledky.",
+  "holiday": "Štátny sviatok",
+  "holiday_hours": "otváracie hodiny nezverejnené",
+  "missing": "Entita sa nenašla"
 }

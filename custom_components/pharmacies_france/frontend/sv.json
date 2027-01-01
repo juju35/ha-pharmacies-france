@@ -25,5 +25,8 @@
   "unknown": "Okänt",
   "rx": "Recept",
   "note": "Endast ordinarie öppettider.",
-  "empty": "Inga träffar."
+  "empty": "Inga träffar.",
+  "holiday": "Helgdag",
+  "holiday_hours": "öppettider ej publicerade",
+  "missing": "Entiteten hittades inte"
 }

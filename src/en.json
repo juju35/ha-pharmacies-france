@@ -25,5 +25,8 @@
   "unknown": "Unknown",
   "rx": "Prescription dispensing",
   "note": "Regular hours only. On-call duty is not listed.",
-  "empty": "No matching location."
+  "empty": "No matching location.",
+  "holiday": "Public holiday",
+  "holiday_hours": "hours not published",
+  "missing": "Entity not found"
 }

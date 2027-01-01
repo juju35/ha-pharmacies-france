@@ -25,5 +25,8 @@
   "unknown": "Ukendt",
   "rx": "Recept",
   "note": "Kun normale åbningstider.",
-  "empty": "Ingen resultater."
+  "empty": "Ingen resultater.",
+  "holiday": "Helligdag",
+  "holiday_hours": "åbningstider ikke oplyst",
+  "missing": "Entitet ikke fundet"
 }
