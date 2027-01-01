@@ -5,9 +5,10 @@ class PharmacyCard extends Shell{
   return {entity:Object.keys(h?.states||{}).find(id=>h.states[id].attributes?.source===SOURCE&&!h.entities?.[id]?.hidden&&!h.entities?.[id]?.entity_category)||"sensor.pharmacies_france"};
  }
  connectedCallback(){
+  super.connectedCallback();
   this.timer=window.setInterval(()=>{if(document.visibilityState==='visible')this.render()},60000);
  }
- disconnectedCallback(){clearInterval(this.timer)}
+ disconnectedCallback(){super.disconnectedCallback();clearInterval(this.timer)}
  constructor(){
   super();
   this.filter='all';
@@ -25,11 +26,23 @@ class PharmacyCard extends Shell{
   try{this.favourite=localStorage.getItem(this.storageKey)}catch{}
   super.setConfig(cfg);
  }
- row(r,t){
+ // What a pharmacy says of its hours: its state, and its next change with the day when that is not today.
+ hours(r,t){
   const time=r.next_change?new Date(r.next_change):null;
   const closing=r.status==='open'&&time&&time-Date.now()>0&&time-Date.now()<=1800000;
   const state=closing?t.soon:t[r.status]||t.unknown;
-  const formatted=time&&Number.isFinite(+time)?time.toLocaleString(this.h.language,{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}):'';
+  let when='';
+  if(time&&Number.isFinite(+time)){
+   const day=d=>d.toLocaleDateString('en-CA',{timeZone:'Europe/Paris'});
+   const weekday=day(time)===day(new Date())?{}:{weekday:'short'};
+   const formatted=time.toLocaleString(this.h.language,{...weekday,hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});
+   when=(r.status==='open'?t.until:t.reopens).replace('{time}',formatted);
+  }
+  return {closing,state,when,level:closing?'warn':r.status==='open'?'ok':'idle'};
+ }
+ km(r){return `${Number(r.km).toLocaleString(this.h.language)} km`}
+ row(r,t){
+  const {closing,state,when}=this.hours(r,t);
   const address=[r.address,r.hours].filter(Boolean).map(esc).join('<br>');
   const map='https://www.openstreetmap.org/?mlat='+encodeURIComponent(r.lat)+'&mlon='+encodeURIComponent(r.lon);
   const links=[link(map,t.map)];
@@ -38,7 +51,7 @@ class PharmacyCard extends Shell{
   const fav=this.favourite===r.id;
   const services=[r.wheelchair==='yes'?t.access:'',r.dispensing==='yes'?t.rx:''].filter(Boolean);
   return `<div class="tile"><div class="flex"><b>${esc(r.name)}</b><em class="${closing?'close':r.status==='open'?'':'unknown'}">${esc(state)}</em></div>
-  <small>${esc(Number(r.km).toLocaleString(this.h.language))} km ${formatted?' · '+esc((r.status==='open'?t.until:t.reopens).replace('{time}',formatted)):''}</small>
+  <small>${esc([this.km(r),when].filter(Boolean).join(' · '))}</small>
   <details data-key="${esc(r.id)}" ${fav?'open':''}><summary>${esc(t.details)} ${fav?'★':''}</summary>${address}
   <div class="service">${esc(services.join(' · '))}</div><div class="tags">${links.join(' · ')}</div>
   <button data-favourite="${esc(r.id)}" aria-pressed="${fav}">${fav?'★':'☆'} ${esc(t.favourite)}</button></details></div>`;
@@ -51,13 +64,16 @@ class PharmacyCard extends Shell{
   items.sort((a,b)=>Number(b.id===this.favourite)-Number(a.id===this.favourite));
   const top=items.find(r=>r.status==='open')||items[0];
   const brief=this.mini&&!this.expanded;
-  const next=top?.next_change?new Date(top.next_change):null;
-  const until=top?.status==='open'&&next&&Number.isFinite(+next)?t.until.replace('{time}',next.toLocaleString(this.h.language,{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})):'';
-  const sub=brief&&top?[t[top.status]||t.unknown,until,top.km+' km'].filter(Boolean).join(' · '):entity?.attributes?.friendly_name||t.unknown;
-  const title=this.cfg.title||(brief&&top?top.name:t.title);
+  const now=top?this.hours(top,t):{state:t.unknown,when:'',level:'idle'};
+  const info={
+   title:this.cfg.title||t.title,
+   lines:brief&&top?[top.name,this.km(top)]:[entity?.attributes?.friendly_name||t.unknown],
+   pill:brief&&now.when?(top.status==='open'?`${now.state} · ${now.when}`:now.when):now.state,
+   level:now.level
+  };
   let scene=SCENE;
   if(!rows.some(r=>r.status==='open'))scene=scene.replaceAll('#1bbb84','#869d99').replaceAll('#b2ffce','#c3d4d0');
-  const head=header(this.cfg,t,title,sub,this.dark,this.mini,this.expanded,scene);
+  const head=header(this.cfg,t,info,this.mini,this.expanded,scene);
   const select=['all','open','accessible'].map(k=>`<option value="${k}" ${k===this.filter?'selected':''}>${esc(k==='accessible'?t.access:t[k])}</option>`).join('');
   this.fill(head+(brief?'':`<section><div class="flex"><b>${esc(t.near)} · ${items.length}</b><select aria-label="${esc(t.near)}">${select}</select></div>
   ${items.map(r=>this.row(r,t)).join('')||`<p>${esc(!entity||entity.state==='unavailable'?t.unknown:t.empty)}</p>`}

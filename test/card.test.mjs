@@ -31,3 +31,22 @@ test("charter, same content, redraw and scroll",()=>{
  assert.equal(article.scrollTop,10);
  for(const rule of ["height:90px","border-radius:10px","width:40px"])assert.ok(source.includes(rule));
 });
+
+test("the folded mini card keeps the illustrated header, its pill and its ground",()=>{
+ const types=new Map();
+ const article={querySelector(){return null},querySelectorAll(){return []},addEventListener(){},set innerHTML(value){this.html=value}};
+ class Element{attachShadow(){this.shadowRoot={querySelector:()=>article};return this.shadowRoot}}
+ runInNewContext(source,{HTMLElement:Element,window:{},document:{},customElements:{define:(k,v)=>types.set(k,v),get:k=>types.get(k)},console});
+ const draw=(attributes,config={})=>{
+  const el=new (types.get("pharmacies-france-mini-card"))();
+  el.setConfig({entity:"sensor.demo",...config});
+  el.hass={language:"en",states:{"sensor.demo":{state:"open",attributes:{locations:attributes}}}};
+  return article.html;
+ };
+ const html=draw([{id:"1",name:"Test pharmacy",km:.31,status:"open",next_change:"2030-01-08T19:30:00+01:00"}]);
+ for(const part of ['class="scene"','class="strip"','class="badge"',"s-ok","Test pharmacy","0.31 km","Open · until Tue","aria-expanded"])assert.ok(html.includes(part),part);
+ assert.ok(!html.includes("<section>"));
+ assert.ok(!/ d="(undefined)?"/.test(html));
+ assert.ok(draw([{id:"1",name:"Test",km:1,status:null}]).includes("s-idle"));
+ assert.ok(!draw([],{illustration:false}).includes('class="scene"'));
+});

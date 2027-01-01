@@ -1,1 +1,1 @@
-{"entity":{"sensor":{"status":{"default":"mdi:pharmacy","state":{"closed":"mdi:store-off"}}}}}
+{"entity":{"sensor":{"status":{"default":"mdi:medical-bag","state":{"closed":"mdi:store-off"}}}}}
