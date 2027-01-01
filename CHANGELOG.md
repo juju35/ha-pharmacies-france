@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2 - 2027-01-01
+
+### Bug fixes
+- Cards: show the hours of a pharmacy as a week, a line a day from today on, in the language and the clock (12 or 24 h) of Home Assistant, instead of the raw text of OpenStreetMap. The `locations` attribute gives them in `week`.
+
 ## 1.2.1 - 2027-01-01
 
 ### Bug fixes

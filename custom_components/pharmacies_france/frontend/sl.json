@@ -29,5 +29,8 @@
   "holiday": "Praznik",
   "holiday_hours": "delovni čas ni objavljen",
   "missing": "Entiteta ni najdena",
-  "duty": "Poiščite dežurno lekarno"
+  "duty": "Poiščite dežurno lekarno",
+  "today": "Danes",
+  "always": "Odprto 24 ur",
+  "week": "Delovni čas"
 }

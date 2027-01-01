@@ -23,14 +23,14 @@ with sync_playwright() as pw:
     page.add_style_tag(content="body{margin:0}ha-card{border-radius:14px;background:var(--card-background-color)}")
     page.add_script_tag(path=str(root / "frontend" / f"{slug}-card.js"))
     page.add_script_tag(path="scripts/mock.js")
-    for mode in ("card", "mini", "mini-zoom", "mini-classic"):
+    for mode in ("card", "card-hours", "mini", "mini-zoom", "mini-classic"):
         for dark in (False, True):
             page.evaluate(
                 """([slug,mode,dark])=>{
               document.body.style.cssText=dark?
                 '--card-background-color:#202834;--primary-text-color:white;--secondary-text-color:#cdd6e2':
                 '--card-background-color:white;--primary-text-color:#183432';
-              const el=document.createElement(slug+(mode==='card'?'':'-mini')+'-card');
+              const el=document.createElement(slug+(mode.startsWith('card')?'':'-mini')+'-card');
               document.querySelector("main").replaceChildren(el);
               el.setConfig({entity:'sensor.demo',illustration:mode!=='mini-classic'});
               el.hass=window.demo(dark,mode);
@@ -40,6 +40,9 @@ with sync_playwright() as pw:
             )
             page.wait_for_timeout(200)
             page.evaluate("window.check()")
+            if mode == "card-hours":
+                page.locator("summary").first.click()
+                page.mouse.move(0, 1199)
             if mode == "mini-zoom":
                 page.locator("button.expand").click()
                 assert page.locator("section").count()

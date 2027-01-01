@@ -34,7 +34,7 @@ Home Assistant integration that answers **"which pharmacy is open near home?"** 
 - **Sorted by distance from home**, around a town too; for a town more than 50 km from home, distances are measured from its centre
 - **Open, closing soon, closed or unknown**, read again every minute from the published hours, with the next change: *until 19:30*, *opens Wed 08:30*
 - **Public holidays**: when the published hours say nothing of them, the cards say so, and never show the pharmacy as open
-- **Details** of a pharmacy, unfolded at a tap: address, hours, wheelchair access, prescription dispensing, phone, website and map
+- **Details** of a pharmacy, unfolded at a tap: address, hours of the week in your language, wheelchair access, prescription dispensing, phone, website and map
 - **Open ones never hidden**: in the evening or on a Sunday, an open pharmacy is listed even when many closed ones are nearer
 - **On-call pharmacies**: a link to the service of the French health insurance, [pharmacie-de-garde.ameli.fr](https://pharmacie-de-garde.ameli.fr)
 - **Filters**: all, open, or with wheelchair access
@@ -166,7 +166,7 @@ One sensor per search, named after it: `sensor.home_5_km` for a search of 5 km a
 |---|---|
 | `open_count` | How many are open in the whole radius |
 | `next_closing` | When the nearest open one closes |
-| `locations` | The pharmacies, the nearest first: `name`, `km`, `status`, `next_change`, `hours`, `address`, `phone`, `website`, `lat`, `lon`, `wheelchair`, `dispensing`, and `holiday` (true on a public holiday the hours say nothing of) |
+| `locations` | The pharmacies, the nearest first: `name`, `km`, `status`, `next_change`, `hours` (as published), `week` (the next seven days), `address`, `phone`, `website`, `lat`, `lon`, `wheelchair`, `dispensing`, and `holiday` (true on a public holiday the hours say nothing of) |
 
 The attributes are kept out of the history. There is no action, event or repair.
 
@@ -204,6 +204,12 @@ With fictional data.
 | Light | Dark |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card.png" alt="the card" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card-dark.png" alt="the card, dark theme" width="400"> |
+
+A pharmacy unfolded, with the hours of its week:
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card-hours.png" alt="the hours of a pharmacy" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card-hours-dark.png" alt="the hours of a pharmacy, dark theme" width="400"> |
 
 ### Mini card
 

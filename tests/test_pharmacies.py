@@ -155,3 +155,23 @@ def test_open_further_away():
     result = describe([dict(row, hours=sunday) for row in rows], now)
     assert result["open_count"] == 30
     assert len(result["locations"]) == 12
+
+
+def test_week():
+    """Seven days from today, with the public holidays told apart."""
+    now = datetime(2026, 12, 31, 15, tzinfo=PARIS)  # A Thursday.
+
+    def week(hours):
+        return describe([{"hours": hours, "km": 1}], now)["locations"][0]["week"]
+
+    days = week("Mo-Fr 09:00-12:30,14:00-19:30; Sa 09:00-13:00")
+    assert len(days) == 7
+    assert days[0] == {"date": "2026-12-31", "hours": [["09:00", "12:30"], ["14:00", "19:30"]]}
+    assert days[1] == {"date": "2027-01-01", "hours": [], "holiday": True, "unsure": True}
+    assert days[2] == {"date": "2027-01-02", "hours": [["09:00", "13:00"]]}
+    assert days[3] == {"date": "2027-01-03", "hours": []}
+    assert week("Mo-Su 09:00-19:00; PH off")[1] == {"date": "2027-01-01", "hours": [], "holiday": True}
+    assert week("24/7")[1] == {"date": "2027-01-01", "hours": [["00:00", "24:00"]], "holiday": True}
+    assert week("Th 20:00-26:00")[0]["hours"] == [["20:00", "24:00"]]
+    assert week("ask at the door") is None
+    assert week("") is None

@@ -29,5 +29,8 @@
   "holiday": "Festivo",
   "holiday_hours": "horario no publicado",
   "missing": "Entidad no encontrada",
-  "duty": "Buscar una farmacia de guardia"
+  "duty": "Buscar una farmacia de guardia",
+  "today": "Hoy",
+  "always": "Abierto 24 horas",
+  "week": "Horario de apertura"
 }

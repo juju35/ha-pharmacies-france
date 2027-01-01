@@ -29,5 +29,8 @@
   "holiday": "Štátny sviatok",
   "holiday_hours": "otváracie hodiny nezverejnené",
   "missing": "Entita sa nenašla",
-  "duty": "Nájsť pohotovostnú lekáreň"
+  "duty": "Nájsť pohotovostnú lekáreň",
+  "today": "Dnes",
+  "always": "Otvorené nonstop",
+  "week": "Otváracie hodiny"
 }

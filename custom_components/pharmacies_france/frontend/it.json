@@ -29,5 +29,8 @@
   "holiday": "Festivo",
   "holiday_hours": "orari non pubblicati",
   "missing": "Entità non trovata",
-  "duty": "Trova una farmacia di turno"
+  "duty": "Trova una farmacia di turno",
+  "today": "Oggi",
+  "always": "Aperto 24 ore su 24",
+  "week": "Orari di apertura"
 }

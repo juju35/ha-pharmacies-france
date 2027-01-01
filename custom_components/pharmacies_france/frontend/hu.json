@@ -29,5 +29,8 @@
   "holiday": "Ünnepnap",
   "holiday_hours": "nincs közzétett nyitvatartás",
   "missing": "Az entitás nem található",
-  "duty": "Ügyeletes gyógyszertár keresése"
+  "duty": "Ügyeletes gyógyszertár keresése",
+  "today": "Ma",
+  "always": "Éjjel-nappal nyitva",
+  "week": "Nyitvatartás"
 }

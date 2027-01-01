@@ -6,6 +6,7 @@ import asyncio
 import json
 import math
 import re
+from datetime import datetime, time, timedelta
 from functools import lru_cache
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
@@ -129,6 +130,32 @@ def unsure(hours, when):
     return schedule("PH 00:00-24:00").is_open(when)
 
 
+@lru_cache(maxsize=1024)
+def week(hours, today):
+    """The hours of seven days from today, on the clock of Paris. None when they cannot be read."""
+    days = []
+    try:
+        for n in range(7):
+            date = today + timedelta(days=n)
+            start = datetime.combine(date, time(), PARIS)
+            end = datetime.combine(date + timedelta(days=1), time(), PARIS)
+            day = {"date": date.isoformat(), "hours": []}
+            if schedule("PH 00:00-24:00").is_open(start):
+                day["holiday"] = True
+            if unsure(hours, start):
+                day["unsure"] = True
+            else:
+                day["hours"] = [
+                    [f"{opens:%H:%M}", "24:00" if closes >= end else f"{closes:%H:%M}"]
+                    for opens, closes, state, *_ in schedule(hours).intervals(start, end)
+                    if str(state) == "open"
+                ]
+            days.append(day)
+    except (ParserError, ValueError, TypeError, OverflowError):
+        return None
+    return days
+
+
 def opening(row, now):
     """A pharmacy with what its hours say now."""
     status = change = None
@@ -158,7 +185,9 @@ def describe(rows, now):
     return {
         "status": "open" if opened else "closed" if known else None,
         "open_count": len(opened),
-        "locations": [r for r in everywhere if id(r) in shown],
+        "locations": [
+            dict(r, week=week(r["hours"], now.date()) if r["hours"] else None) for r in everywhere if id(r) in shown
+        ],
         "next_closing": opened[0]["next_change"] if opened else None,
     }
 

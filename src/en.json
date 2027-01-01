@@ -29,5 +29,8 @@
   "holiday": "Public holiday",
   "holiday_hours": "hours not published",
   "missing": "Entity not found",
-  "duty": "Find an on-call pharmacy"
+  "duty": "Find an on-call pharmacy",
+  "today": "Today",
+  "always": "Open 24 hours",
+  "week": "Opening hours"
 }
