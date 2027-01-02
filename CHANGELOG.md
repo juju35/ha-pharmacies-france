@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.1 - 2027-01-02
 
 ### Bug fixes
 - A click under a card that folds no longer moves the page
