@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Bug fixes
+- A click under a card that folds no longer moves the page
+- Opened from the last pharmacies of a long list, the details show whole
+
 ## 1.4.0 - 2027-01-02
 
 ### Features

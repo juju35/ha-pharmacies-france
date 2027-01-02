@@ -54,6 +54,23 @@ function fitPill(root){
 const SCREEN_TOP=66;
 // The cards on the page: those of the same search share their favourite.
 const cards=new Set();
+// The element just clicked stays under the pointer when a card above it folds: what scrolls the card is moved by as much.
+// Safari has no scroll anchoring, and Chromium's own correction is off for the time of the fold, or both would add up.
+const keepInPlace=(card,target,draw)=> {
+  const at = target?.getBoundingClientRect?.().top;
+  let scroller = card;
+  while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY)))
+    scroller = scroller.assignedSlot || scroller.parentElement || scroller.getRootNode().host;
+  scroller ||= document.scrollingElement;
+  if (at === undefined || !scroller) return draw();
+  const { overflowAnchor } = scroller.style;
+  scroller.style.overflowAnchor = "none";
+  draw();
+  if (target.isConnected) scroller.scrollTop += target.getBoundingClientRect().top - at;
+  requestAnimationFrame(() => {
+    scroller.style.overflowAnchor = overflowAnchor;
+  });
+};
 class Shell extends HTMLElement{
  constructor(){
   super();
@@ -61,9 +78,9 @@ class Shell extends HTMLElement{
   this.el=this.shadowRoot.querySelector('article');
   this.expanded=false;
   // A click elsewhere on the page closes the popup, and only that; without a popup it folds the mini card back.
-  this.elsewhere=watchOutside(this,()=>{
-   if(this.detail)this.closeDetail();
-   else if(this.expanded)this.fold();
+  this.elsewhere=watchOutside(this,ev=>{
+   if(!this.detail&&!this.expanded)return;
+   keepInPlace(this,ev.composedPath()[0],()=>this.detail?this.closeDetail():this.fold());
   });
   this.escape=ev=>{
    if(ev.key!=='Escape'||!this.detail)return;
@@ -108,15 +125,17 @@ class Shell extends HTMLElement{
   this.placePopup();
   if(keyboard)this.el.querySelector('.close')?.focus({preventScroll:true});
  }
- // At the top of the card, or of what the screen shows of it: a long list can be opened far below its top. A property of
- // the host, out of what is drawn again.
+ // At the top of the card, or of what the screen shows of it: a long list can be opened far below its top. Opened
+ // near its end, the card grows by what the popup needs. Properties of the host, out of what is drawn again.
  placePopup(){
   const modal=this.el.querySelector('.modal');
   if(!modal||!this.isConnected)return;
   this.style.removeProperty('--pop-top');
-  const card=this.getBoundingClientRect();
-  const top=Math.min(SCREEN_TOP-card.top,card.height-modal.offsetHeight-20);
-  if(top>10)this.style.setProperty('--pop-top',`${Math.round(top)}px`);
+  this.style.removeProperty('--pop-min');
+  const top=Math.round(SCREEN_TOP-this.getBoundingClientRect().top);
+  if(top<=10)return;
+  this.style.setProperty('--pop-min',`${top+modal.offsetHeight+20}px`);
+  this.style.setProperty('--pop-top',`${top}px`);
  }
  closeDetail(refocus){
   const key=`row-${this.detail}`;
