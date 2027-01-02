@@ -3,7 +3,7 @@
 from typing import Final
 
 DOMAIN: Final = "pharmacies_france"
-VERSION: Final = "1.4.0"
+VERSION: Final = "1.4.1"
 CONF_PLACE: Final = "place"
 HOME: Final = "home"
 HOME_RANGE_KM: Final = 50

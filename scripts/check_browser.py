@@ -64,6 +64,20 @@ with sync_playwright() as pw:
     for choice, count in (("open", 2), ("accessible", 2), ("all", 5)):
         page.locator(f"[data-arg={choice}]").click()
         assert rows.count() == count
+    # What is clicked under an unfolded mini card stays under the pointer
+    shift = page.evaluate("""async()=>{
+      const mini=document.createElement('pharmacies-france-mini-card'),below=document.createElement('button');
+      mini.setConfig({entity:'sensor.demo'});mini.hass=el.hass;
+      mini.style.cssText='display:block;margin-top:1500px';below.textContent='Below';below.style.cssText='display:block;margin-bottom:2000px';
+      el.before(mini,below);
+      mini.shadowRoot.querySelector('.expand').click();
+      below.scrollIntoView({block:'center'});
+      const at=below.getBoundingClientRect().top;
+      below.click();
+      const moved=below.getBoundingClientRect().top-at,folded=!mini.expanded;
+      mini.remove();below.remove();scrollTo(0,0);
+      return folded?Math.round(moved):'not folded'}""")
+    assert shift == 0, shift
     # Nothing leaves the card, in long languages and narrow
     for name in ("en", "fr", "de", "el", "ru", "hu"):
         page.evaluate("name=>{el.hass={...el.hass,language:name}}", name)

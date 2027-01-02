@@ -9,7 +9,7 @@
 ha-card{display:block;overflow:hidden;background:var(--ha-card-background,var(--card-background-color,#fff))}
 article{position:relative;container-type:inline-size;color:var(--ink);font-size:14px;line-height:1.45}
 /* A short card would cut the popup: it grows while one is open. */
-article.pop{min-height:576px}
+article.pop{min-height:max(576px,var(--pop-min,0px))}
 button{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
 button,a{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:2px}
 small{font-size:12px;line-height:16px;color:var(--sub)}p{margin:8px 4px}
