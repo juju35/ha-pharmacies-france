@@ -32,16 +32,22 @@ test("charter, same content, redraw and scroll",()=>{
  assert.equal(window.customCards.length,2);
  const Card=types.get("pharmacies-france-card");
  const el=new Card();
+ el.draw=html=>{article.innerHTML=html};
  el.setConfig({entity:"sensor.demo"});
  el.hass={language:"en",states:{},user:{is_admin:false}};
  const first=writes;
  el.render();
  assert.equal(writes,first);
+ // The house changes, not what the card shows
+ let draws=0;
+ const render=el.render.bind(el);
+ el.render=()=>{draws++;render()};
+ for(let i=0;i<50;i++)el.hass={...el.h,states:{...el.h.states,"sensor.elsewhere":{state:i}}};
+ assert.ok(draws<=1,`${draws} draws`);
  el.fill("<p>test</p>");
  assert.equal(writes,first+1);
  assert.equal(el.el,article);
- assert.equal(article.scrollTop,10);
- for(const rule of ["height:90px","border-radius:10px","width:40px"])assert.ok(source.includes(rule));
+  for(const rule of ["height:90px","border-radius:10px","width:40px"])assert.ok(source.includes(rule));
 });
 
 test("the folded mini card keeps the illustrated header, its pill and its ground",()=>{
@@ -51,6 +57,7 @@ test("the folded mini card keeps the illustrated header, its pill and its ground
  runInNewContext(source,{HTMLElement:Element,window:{},document:{},customElements:{define:(k,v)=>types.set(k,v),get:k=>types.get(k)},console});
  const draw=(attributes,config={},states)=>{
   const el=new (types.get("pharmacies-france-mini-card"))();
+  el.draw=html=>{article.innerHTML=html};
   el.setConfig({entity:"sensor.demo",...config});
   el.hass={language:"en",states:states??{"sensor.demo":{state:"open",attributes:{locations:attributes}}}};
   return article.html;
@@ -64,6 +71,7 @@ test("the folded mini card keeps the illustrated header, its pill and its ground
  assert.ok(draw([{id:"1",name:"Test",km:1,status:null,holiday:true}]).includes("Public holiday · hours not published"));
  const unfold=(rows,opened)=>{
   const el=new (types.get("pharmacies-france-card"))();
+  el.draw=html=>{article.innerHTML=html};
   el.setConfig({entity:"sensor.demo"});
   el.hass={language:"en",states:{"sensor.demo":{state:"open",attributes:{locations:rows}}}};
   if(opened)el.detail=opened,el.render();

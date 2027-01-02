@@ -80,5 +80,46 @@ with sync_playwright() as pw:
                     .map(n=>n.textContent)}""")
                 assert not out, (name, width, out)
             page.keyboard.press("Escape")
+    # A minute goes by, the page scrolled to its end: nothing moves, the header and its loops stay. Without the scroll
+    # anchoring of Chromium, which hides a jump. The classic header puts the pill on its own line
+    page.set_viewport_size({"width": 400, "height": 500})
+    for illustrated in (True, False):
+        for tag in ("pharmacies-france-card", "pharmacies-france-mini-card"):
+            page.clock.set_fixed_time("2030-01-08T18:35:00+01:00")
+            page.evaluate(
+                """([tag,illustration])=>{
+              document.scrollingElement.style.overflowAnchor='none';
+              const before=document.createElement('div');before.style.height='900px';
+              window.el=document.createElement(tag);
+              el.setConfig({entity:'sensor.demo',illustration,title:'The longest title that a card has ever had'});
+              el.hass=window.demo(false);
+              document.body.replaceChildren(before,el);
+            }""",
+                [tag, illustrated],
+            )
+            page.wait_for_timeout(150)
+            page.evaluate("()=>{scrollTo(0,1e6);window.was=[scrollY,el.shadowRoot.querySelector('header')]}")
+            page.clock.set_fixed_time("2030-01-08T18:36:00+01:00")
+            page.evaluate("()=>{el.hass={...el.hass}}")
+            page.wait_for_timeout(100)
+            assert "54 min" in page.evaluate("el.shadowRoot.textContent")
+            now = "scrollY===was[0]&&el.shadowRoot.querySelector('header')===was[1]&&!el.style.minHeight"
+            assert page.evaluate(now), (tag, illustrated)
+    # Opened from the end of a long list, the popup is on the screen; the same favourite on two cards
+    page.evaluate("""()=>{
+      const h=window.demo(false),list=h.states['sensor.demo'].attributes.locations;
+      for(let i=5;i<25;i++)list.push({...list[0],id:String(i),name:'Pharmacie '+i,km:i});
+      window.el=document.createElement('pharmacies-france-card');
+      window.other=document.createElement('pharmacies-france-mini-card');
+      for(const card of [el,other]){card.setConfig({entity:'sensor.demo'});card.hass=h}
+      document.body.replaceChildren(other,el);
+    }""")
+    page.locator(".more").click()
+    rows.last.click()
+    box = popup.bounding_box()
+    assert 0 <= box["y"] < 250, box
+    page.locator("[data-action=favourite]").click()
+    assert page.evaluate("el.favourite==='24'&&other.favourite==='24'")
+    page.keyboard.press("Escape")
     assert not errors, errors
     browser.close()

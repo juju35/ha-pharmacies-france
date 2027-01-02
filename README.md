@@ -274,7 +274,7 @@ node --test test/*.test.mjs                     # card tests
 pre-commit run -a                               # linters
 ```
 
-The cards are in `src/`: `card.js` (both cards), `common.js` (header, redraw, languages), `editor.js`, `picker.js`, `style.css`, `scene.svg` and the English texts in `en.json`. The other languages are in `custom_components/pharmacies_france/frontend/`, loaded on demand.
+The cards are in `src/`: `card.js` (both cards), `common.js` (header, redraw, languages), `patch.js` (redraw in place), `editor.js`, `picker.js`, `style.css`, `scene.svg` and the English texts in `en.json`. The other languages are in `custom_components/pharmacies_france/frontend/`, loaded on demand.
 
 The built card is not committed: CI builds it on every push, and the release workflow puts it, minified, in the zip the Marketplace installs.
 

@@ -32,6 +32,7 @@ class PharmacyCard extends Shell{
    else if(action==='favourite'){
     this.favourite=this.favourite===arg?'':arg;
     try{localStorage.setItem(this.storageKey,this.favourite)}catch{}
+    for(const card of cards)if(card!==this&&card.storageKey===this.storageKey){card.favourite=this.favourite;card.render()}
    }else return;
    this.render();
   });

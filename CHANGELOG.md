@@ -10,6 +10,11 @@
 - The filters are buttons with their counts. The list shows five pharmacies and a button for the others, instead of scrolling inside the card.
 - The cards follow the font and the tile colour of the Home Assistant theme.
 
+### Bug fixes
+- The cards are drawn again only when their pharmacies or the minute change, no longer at each change in the house, and in place: the header is not built again.
+- With `illustration: false`, a page scrolled to its end no longer moves up every minute.
+- On iPhone and iPad, a tap anywhere outside the card closes what is open.
+
 ## 1.3.0 - 2027-01-01
 
 ### Features

@@ -50,10 +50,10 @@ function fitPill(root){
  const name=row.querySelector("b"),pill=row.querySelector(".pill"),txt=pill.querySelector(".txt");
  if(name.scrollWidth>name.clientWidth||txt.scrollWidth>txt.clientWidth||row.scrollWidth>row.clientWidth)titles.classList.add("below");
 }
-// A header written again goes on moving from where it was: every loop counts from the same instant, that of the page.
-const keepLoops=root=>{
- for (const run of root.getAnimations?.() ?? []) if (run.effect.getTiming().iterations === Infinity) run.startTime = 0;
-};
+// Under the toolbar of Home Assistant.
+const SCREEN_TOP=66;
+// The cards on the page: those of the same search share their favourite.
+const cards=new Set();
 class Shell extends HTMLElement{
  constructor(){
   super();
@@ -61,11 +61,10 @@ class Shell extends HTMLElement{
   this.el=this.shadowRoot.querySelector('article');
   this.expanded=false;
   // A click elsewhere on the page closes the popup, and only that; without a popup it folds the mini card back.
-  this.outside=ev=>{
-   if(ev.composedPath().includes(this))return;
+  this.elsewhere=watchOutside(this,()=>{
    if(this.detail)this.closeDetail();
    else if(this.expanded)this.fold();
-  };
+  });
   this.escape=ev=>{
    if(ev.key!=='Escape'||!this.detail)return;
    ev.stopPropagation();
@@ -81,14 +80,18 @@ class Shell extends HTMLElement{
   });
  }
  connectedCallback(){
-  document.addEventListener("click",this.outside);
+  cards.add(this);
+  this.elsewhere.on();
   if(typeof ResizeObserver==="function"){
-   this.sizes??=new ResizeObserver(()=>fitPill(this.el));
+   this.sizes??=new ResizeObserver(()=>this.hold(()=>fitPill(this.el)));
    this.sizes.observe(this.el);
   }
+  // The time went on while it was away
+  this.render();
  }
  disconnectedCallback(){
-  document.removeEventListener("click",this.outside);
+  cards.delete(this);
+  this.elsewhere.off();
   this.sizes?.disconnect();
   window.removeEventListener('keydown',this.escape);
   if(this.expanded||this.detail||this.all)this.fold();
@@ -102,7 +105,18 @@ class Shell extends HTMLElement{
   this.detail=id;
   window.addEventListener('keydown',this.escape);
   this.render();
+  this.placePopup();
   if(keyboard)this.el.querySelector('.close')?.focus({preventScroll:true});
+ }
+ // At the top of the card, or of what the screen shows of it: a long list can be opened far below its top. A property of
+ // the host, out of what is drawn again.
+ placePopup(){
+  const modal=this.el.querySelector('.modal');
+  if(!modal||!this.isConnected)return;
+  this.style.removeProperty('--pop-top');
+  const card=this.getBoundingClientRect();
+  const top=Math.min(SCREEN_TOP-card.top,card.height-modal.offsetHeight-20);
+  if(top>10)this.style.setProperty('--pop-top',`${Math.round(top)}px`);
  }
  closeDetail(refocus){
   const key=`row-${this.detail}`;
@@ -117,9 +131,18 @@ class Shell extends HTMLElement{
  }
  setConfig(config){
   this.cfg={...DEFAULTS,...config};
+  this.seen=null;
   this.render();
  }
- set hass(h){this.h=h;this.render()}
+ // Home Assistant gives its state at each change in the house: drawn again only for what the card shows, and the minute.
+ set hass(h){
+  this.h=h;
+  if(!this.cfg)return;
+  const seen=[h.states[this.cfg.entity],h.language,h.locale,h.themes?.darkMode,h.config?.state,Math.floor(Date.now()/60000)];
+  if(this.seen?.every((x,i)=>x===seen[i]))return;
+  this.seen=seen;
+  this.render();
+ }
  get hass(){return this.h}
  getCardSize(){return this.mini&&!this.expanded?2:8}
  get dark(){return this.cfg.illustration_theme==='night'||(this.cfg.illustration_theme!=='day'&&this.h.themes?.darkMode)}
@@ -128,14 +151,18 @@ class Shell extends HTMLElement{
   if(this.el.className!==cls)this.el.className=cls;
   if(this.last===html)return;
   this.last=html;
-  const scroll=this.el.querySelector(".modal")?.scrollTop||0;
-  const focused=this.shadowRoot.activeElement?.dataset?.key;
-  this.el.innerHTML=html;
-  keepLoops(this.shadowRoot);
-  fitPill(this.el);
-  const modal=this.el.querySelector(".modal");
-  if(scroll&&modal)modal.scrollTop=scroll;
-  if(focused)this.focusOn(focused);
+  this.hold(()=>{
+   this.draw(html);
+   fitPill(this.el);
+  });
+ }
+ draw(html){morph(this.el,html)}
+ // The card keeps its height while it is drawn: the pill leaves its line for a moment to be measured, and a page scrolled
+ // to its end would move up each time.
+ hold(change){
+  if(this.isConnected)this.style.minHeight=`${this.getBoundingClientRect().height}px`;
+  change();
+  if(this.isConnected)this.style.minHeight='';
  }
 }
 function register(Full,Small){

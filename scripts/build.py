@@ -21,7 +21,7 @@ for file, key in [("style.css", "CSS"), ("scene.svg", "SCENE"), ("heat.svg", "HE
             + (p.read_text().strip() if file.endswith("json") else json.dumps(p.read_text(), ensure_ascii=False))
             + ";"
         )
-for name in ["picker", "common", "editor", "card", "observer", "panel"]:
+for name in ["picker", "patch", "common", "editor", "card", "observer", "panel"]:
     p = src / f"{name}.js"
     if p.exists():
         parts.append(p.read_text())

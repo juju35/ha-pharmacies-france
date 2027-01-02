@@ -98,8 +98,8 @@ a{color:color-mix(in srgb,var(--info) 65%,var(--ink));text-decoration:none}a:not
 .foot .icon{flex:none;width:16px;height:16px}
 
 /* One pharmacy, in a popup at the top of the card. */
-.backdrop{position:absolute;inset:0;z-index:9;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;background:#0006}
-.modal{display:flex;flex-direction:column;gap:12px;width:min(94%,400px);max-height:calc(100% - 20px);overflow:auto;padding:14px;border-radius:14px;background:var(--card-background-color,#fff);box-shadow:0 8px 30px #00000059}
+.backdrop{position:absolute;inset:0;z-index:9;display:flex;align-items:flex-start;justify-content:center;padding-top:var(--pop-top,10px);background:#0006}
+.modal{display:flex;flex-direction:column;gap:12px;width:min(94%,400px);max-height:min(calc(100% - 20px),calc(100dvh - 76px));overflow:auto;padding:14px;border-radius:14px;background:var(--card-background-color,#fff);box-shadow:0 8px 30px #00000059}
 .dark .modal{background:var(--card-background-color,#1c1c1c)}
 .mhead{display:flex;align-items:center;gap:12px}.mhead>div{flex:1;min-width:0}
 .mhead h3{margin:0;font-size:16px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}.mhead small{display:block;overflow-wrap:anywhere}
