@@ -19,18 +19,23 @@ with sync_playwright() as pw:
                 + (root / "brand/icon.svg").read_text()
             )
             page.locator("svg").screenshot(path=str(root / f"brand/{file}.png"), omit_background=True)
+    # The time it is is drawn on the bars
+    page.clock.set_fixed_time("2030-01-08T18:35:00+01:00")
     page.route("https://demo.test/**", lambda route: route.fulfill(content_type="text/html", body="<main></main>"))
     page.goto("https://demo.test/")
-    page.add_style_tag(content="body{margin:0}ha-card{border-radius:14px;background:var(--card-background-color)}")
+    page.add_style_tag(content="body{margin:0;font-family:Roboto,Arial,sans-serif}")
     page.add_script_tag(path=str(root / "frontend" / f"{slug}-card.js"))
     page.add_script_tag(path="scripts/mock.js")
+    page.evaluate("localStorage.setItem('pharmacies-france:sensor.demo','1')")
     for mode in ("card", "card-hours", "mini", "mini-zoom", "mini-classic"):
         for dark in (False, True):
             page.evaluate(
                 """([slug,mode,dark])=>{
               document.body.style.cssText=dark?
-                '--card-background-color:#202834;--primary-text-color:white;--secondary-text-color:#cdd6e2':
-                '--card-background-color:white;--primary-text-color:#183432';
+                '--card-background-color:#1c1c1c;--secondary-background-color:#282828;--primary-text-color:#e1e1e1;'+
+                '--secondary-text-color:#9b9b9b;--divider-color:rgba(225,225,225,.12)':
+                '--card-background-color:#fff;--secondary-background-color:#ececec;--primary-text-color:#212121;'+
+                '--secondary-text-color:#727272;--divider-color:rgba(0,0,0,.12)';
               const el=document.createElement(slug+(mode.startsWith('card')?'':'-mini')+'-card');
               document.querySelector("main").replaceChildren(el);
               el.setConfig({entity:'sensor.demo',illustration:mode!=='mini-classic'});
@@ -42,7 +47,7 @@ with sync_playwright() as pw:
             page.wait_for_timeout(200)
             page.evaluate("window.check()")
             if mode == "card-hours":
-                page.locator("summary").first.click()
+                page.locator("button.row").first.click()
                 page.mouse.move(0, 1199)
             if mode == "mini-zoom":
                 page.locator("button.expand").click()

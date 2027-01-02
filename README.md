@@ -15,14 +15,14 @@
 <p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-pharmacies-france">star on GitHub ⭐</a><br>
 <a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
 
-Home Assistant integration that answers **"which pharmacy is open near home?"** in mainland France and Corsica: the pharmacies of [OpenStreetMap](https://www.openstreetmap.org), read through [MagOSM](https://magosm.magellium.com), with Lovelace cards included. The nearest first, with its distance, its published hours, its phone number and the way there.
+Home Assistant integration that answers **"which pharmacy is open near home?"** in mainland France and Corsica: the pharmacies of [OpenStreetMap](https://www.openstreetmap.org), read through [MagOSM](https://magosm.magellium.com), with Lovelace cards included. The nearest first, with its distance, its hours of the day on a bar, its phone number and the way there.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-pharmacies-france&category=integration)
 
 | Card | Type | What it shows |
 |---|---|---|
-| [Pharmacies France](#card) | `custom:pharmacies-france-card` | The pharmacies around, the nearest first, with their hours, contact details and filters |
-| [Pharmacies France Mini](#mini-card) | `custom:pharmacies-france-mini-card` | The nearest open pharmacy and until when, with a detail button to the full card |
+| [Pharmacies France](#card) | `custom:pharmacies-france-card` | The pharmacies around, the nearest first, with their hours of the day on a bar, filters, and the details of each at a tap |
+| [Pharmacies France Mini](#mini-card) | `custom:pharmacies-france-mini-card` | How many are open, the nearest one and until when, with a detail button to the full card |
 
 | Card | Mini card |
 |---|---|
@@ -32,13 +32,14 @@ Home Assistant integration that answers **"which pharmacy is open near home?"** 
 
 - **Around home or around a town**: the location set in Home Assistant, or a commune found by its name or its postcode, within 1 to 20 km
 - **Sorted by distance from home**, around a town too; for a town more than 50 km from home, distances are measured from its centre
-- **Open, closing soon, closed or unknown**, read again every minute from the published hours, with the next change: *until 19:30*, *opens Wed 08:30*
+- **Open, closing soon, closed or unknown**, read again every minute from the published hours, with the next change: *closes in 25 min*, *opens Wed 08:30*
+- **The hours of the day on a bar**, lunch break included, with the time it is; a dashed bar when nobody published them
 - **Public holidays**: when the published hours say nothing of them, the cards say so, and never show the pharmacy as open
-- **Details** of a pharmacy, unfolded at a tap: address, hours of the week in your language, wheelchair access, prescription dispensing, phone, website and map
+- **Details** of a pharmacy, in a popup at a tap: address, hours of the week in your language, wheelchair access, prescription dispensing, phone, website, and the **directions** in Google Maps
 - **Open ones never hidden**: in the evening or on a Sunday, an open pharmacy is listed even when many closed ones are nearer
 - **On-call pharmacies**: a link to the service of the French health insurance, [pharmacie-de-garde.ameli.fr](https://pharmacie-de-garde.ameli.fr)
-- **Filters**: all, open, or with wheelchair access
-- **Favourite**: a star puts a pharmacy first, in this browser
+- **Filters**: all, open, or with wheelchair access. The first five are listed, a button shows the others
+- **Favourite**: a star on its details puts a pharmacy first, in this browser
 - **Illustrated header** on both cards: a pharmacy in its street, its cross lit when one is open around; night with a dark theme, `illustration: false` for the classic header
 - **Header icon and status pill** in the colour of the state: green open, amber closing soon, grey closed or unknown
 - **Detail button** on the mini card (top right): it unfolds the full card; a click anywhere outside brings the compact view back
@@ -208,7 +209,7 @@ With fictional data.
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card.png" alt="the card" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-pharmacies-france/main/screenshots/card-dark.png" alt="the card, dark theme" width="400"> |
 
-A pharmacy unfolded, with the hours of its week:
+A pharmacy opened, with the hours of its week:
 
 | Light | Dark |
 |---|---|
@@ -253,7 +254,7 @@ What is sent, and to whom:
 |---|---|
 | [MagOSM](https://www.data.gouv.fr/datasets/localisation-des-pharmacies-dans-openstreetmap) | The area to search, widened to the next tenth of a degree, never your exact location |
 | [geo.api.gouv.fr](https://geo.api.gouv.fr/) | The name or postcode of the town, at setup |
-| [OpenStreetMap](https://www.openstreetmap.org) | Nothing, until you open the map of a pharmacy |
+| [Google Maps](https://www.google.com/maps) | Nothing, until you ask for the directions: then the position of that pharmacy |
 
 To debug:
 
@@ -273,7 +274,7 @@ node --test test/*.test.mjs                     # card tests
 pre-commit run -a                               # linters
 ```
 
-The cards are in `src/`: `card.js` (both cards), `common.js` (header, redraw, languages), `editor.js`, `picker.js`, `style.css`, `scene.svg` and the English texts in `en.json`. The other languages are in `custom_components/pharmacies_france/frontend/`, loaded on demand.
+The cards are in `src/`: `card.js` (both cards), `common.js` (header, redraw, languages), `patch.js` (redraw in place), `editor.js`, `picker.js`, `style.css`, `scene.svg` and the English texts in `en.json`. The other languages are in `custom_components/pharmacies_france/frontend/`, loaded on demand.
 
 The built card is not committed: CI builds it on every push, and the release workflow puts it, minified, in the zip the Marketplace installs.
 

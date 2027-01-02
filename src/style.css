@@ -1,21 +1,18 @@
-:host{display:block}*{box-sizing:border-box}.shell{--paper:#fff;--bg:#edf2f7;--ink:#19283b;--sub:#54657b;--line:#dce4ec;--tint:#f4f7fa;--accent:#08705b;--sky:#d3f0ef;--sun:#ffca66;--cloud:#fff;--hill:#b3daca;--town:#82b3a8;--ground:#327669;--window:#9fdbda;--screen:#f5fbff;margin:0;background:transparent;color:var(--ink);font:14px/1.45 system-ui,sans-serif}
-.shell.dark{--paper:#1d2737;--bg:#101926;--ink:#edf5ff;--sub:#b0bfd1;--line:#364258;--tint:#263245;--accent:#67dfbb;--sky:#263b57;--sun:#fff2c2;--cloud:#7890ad;--hill:#254752;--town:#345368;--ground:#192f40;--window:#ffe6a1;--screen:#e1eeff}
-main{max-width:864px;margin:auto}nav,.flex,.row,.stat{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{margin:0 0 22px}small,.sub{color:var(--sub);font-size:12px}h1{font-size:22px;letter-spacing:-.7px;margin:0 0 3px}h2{font-size:15px;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:24px}
-article{background:var(--paper);box-shadow:0 3px 14px #0e254211;overflow:hidden}
-button,select{cursor:pointer;border:1px solid var(--line);border-radius:18px;font:inherit;font-size:12px;color:inherit;padding:6px 11px;background:transparent}select{background:var(--paper)}button:hover,button[aria-pressed=true]{color:var(--accent);border-color:currentColor}section{padding:14px}.tile{background:var(--tint);padding:12px;border-radius:10px;margin-top:10px}em{font:600 11px system-ui;color:var(--accent);border-radius:24px;padding:4px 8px;background:color-mix(in srgb,currentColor 10%,transparent);white-space:nowrap}em.unknown{color:var(--sub)}em.close{color:#bb691e}.dark em.close{color:#ffbf75}.row{padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row button{border:0;padding:0;color:var(--accent);font-weight:600}summary{cursor:pointer;color:var(--accent);font-size:12px;margin-top:8px}details{font-size:13px}.num{font-size:26px;letter-spacing:-1px;font-weight:700}.stat>div{flex:1}.bar{height:7px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:6px}.bar div{height:100%;background:var(--accent);border-radius:8px}.chart{display:flex;gap:9px;align-items:flex-end;margin-top:16px;text-align:center}.chart div{flex:1}.chart span{border-radius:5px 5px 2px 2px;display:block;margin:4px 0;background:#90a6eb}.chart div:nth-child(5) span{background:var(--accent)}.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:8px 0}.dots span{aspect-ratio:1;border-radius:4px;background:var(--accent)}footer{margin-top:20px;font-size:12px;color:var(--sub)}.service{font-weight:650;font-size:13px;color:var(--accent);margin-top:6px}.tags{display:flex;gap:6px;flex-wrap:wrap}
+:host{display:block}*{box-sizing:border-box}
+.shell{--accent:#08705b;--sky:#d3f0ef;--sun:#ffca66;--cloud:#fff;--hill:#b3daca;--town:#82b3a8;--ground:#327669;--window:#9fdbda;--screen:#f5fbff}
+.shell.dark{--accent:#67dfbb;--sky:#263b57;--sun:#fff2c2;--cloud:#7890ad;--hill:#254752;--town:#345368;--ground:#192f40;--window:#ffe6a1;--screen:#e1eeff}
 .shell{--zenith:#acd9ef;--dusk:#fff4d0;--tower:#8db7bb;--roof:#638e9c;--lit:#e9ffff;--pave:#d8d6bc;--lamp:#fff9dd;--glaze:#c1edf1;--wall:#dcb88d;--stone:#fff4d6;--desk:#e0b48b}
 .shell.dark{--zenith:#142349;--dusk:#9f739e;--tower:#364767;--roof:#1c3052;--lit:#ffdb97;--pave:#59697e;--lamp:#ffdf89;--glaze:#ffbd74;--wall:#587673;--stone:#bdd2bc;--desk:#976d57}
 .moon,.dark .day{display:none}.dark .moon{display:inline}
-article{container-type:inline-size;box-shadow:none;background:transparent}
-
-.shell{--paper:var(--ha-card-background,var(--card-background-color,#fff));--ink:var(--primary-text-color,#19283b);--sub:var(--secondary-text-color,#54657b)}
-ha-card{display:block;overflow:hidden}article{color:inherit}summary{font-weight:550}
-button,summary,a,select{touch-action:manipulation}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.tile,.row{overflow-wrap:anywhere}.row b{min-width:0}b{line-height:1.35}
-@container(max-width:340px){.flex{flex-wrap:wrap}}
-section{max-height:520px;overflow:auto}article{max-height:610px;overflow:auto}details .tags{margin:8px 0}details button{margin:4px 0}.shell{background:transparent}
-ha-card{background:var(--ha-card-background,var(--card-background-color,#fff))}article.shell.dark{background:var(--ha-card-background,var(--card-background-color,#1d2737))}article.shell{padding:0}
+.shell{--ink:var(--primary-text-color,#212121);--sub:var(--secondary-text-color,#5f6368);--tile:var(--secondary-background-color,#f1f1f1);--line:var(--divider-color,#7f7f7f4d);--info:var(--info-color,#1e88e5);--warn:var(--warning-color,#ffa600)}
+.shell.dark{--ink:var(--primary-text-color,#e1e1e1);--sub:var(--secondary-text-color,#9b9b9b);--tile:var(--secondary-background-color,#282828)}
+ha-card{display:block;overflow:hidden;background:var(--ha-card-background,var(--card-background-color,#fff))}
+article{position:relative;container-type:inline-size;color:var(--ink);font-size:14px;line-height:1.45}
+/* A short card would cut the popup: it grows while one is open. */
+article.pop{min-height:576px}
+button{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
+button,a{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:2px}
+small{font-size:12px;line-height:16px;color:var(--sub)}p{margin:8px 4px}
 
 /* The illustrated header, the same on both cards: 90 px, the sky edge to edge, the title at its left, the pharmacy at its
    right, down to a 10 px pavement. A narrower card shows less of the street, the pharmacy last. */
@@ -58,17 +55,72 @@ header.plain.tool{--scene-w:32px}
 .plain .pill{color:var(--ink)}
 .plain .expand,.dark .plain .expand{color:var(--sub);background:none;box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:none}
 
+/* The content: filters, then the hours of the day of each pharmacy on a bar. --ct is the colour of a state made readable
+   as a text. */
+.row,.modal{--ct:color-mix(in srgb,var(--c) 55%,var(--ink))}
+.row.s-idle,.modal.s-idle{--ct:var(--sub)}
+section{display:flex;flex-direction:column;gap:8px;padding:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:1px solid var(--line);border-radius:18px;font-size:13px;font-weight:500;line-height:16px}
+.chip:hover{background:color-mix(in srgb,var(--info) 8%,transparent)}
+.chip[aria-pressed=true]{border-color:color-mix(in srgb,var(--info) 60%,transparent);color:color-mix(in srgb,var(--info) 65%,var(--ink))}
+.chip .icon{width:16px;height:16px}.more{align-self:center}
+.axis{position:relative;height:16px;margin:0 12px;font-size:11px;line-height:16px;color:var(--sub);font-variant-numeric:tabular-nums}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis .first{transform:none}.axis .last{transform:translateX(-100%)}
+.axis .now{font-weight:700;color:color-mix(in srgb,var(--info) 65%,var(--ink))}
+@container(max-width:439px){.axis .near{display:none}}
+@container(max-width:359px){.axis .mid{display:none}}
+.tile{display:flex;width:100%;min-width:0;border-radius:10px;background:var(--tile)}
+.tile:hover{background:color-mix(in srgb,var(--c,var(--info)) 10%,var(--tile))}
+.row{flex-direction:column;gap:7px;padding:9px 12px 11px}
+.row .icon,.act .icon{flex:none;width:20px;height:20px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-width:0}
+.who{flex:1 1 auto;display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.who>.icon{color:var(--ct)}
+.nm{min-width:0;font-weight:500;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.star{flex:none;margin:0 -2px;color:color-mix(in srgb,var(--warn) 65%,var(--ink))}.star .icon{width:14px;height:14px}
+.far{flex:none;font-size:12px;line-height:16px;color:var(--sub);font-variant-numeric:tabular-nums}
+@container(max-width:279px){.far{display:none}}
+.say{margin-inline-start:auto;font-size:12px;font-weight:500;line-height:16px;color:var(--ct);font-variant-numeric:tabular-nums}
+.line{position:relative;display:block;height:12px;border-radius:6px;background:color-mix(in srgb,var(--ink) 13%,transparent)}
+.line>b{position:absolute;inset-block:0;border-radius:6px;background:color-mix(in srgb,var(--success-color,#43a047) 42%,transparent)}
+.line>b.on{background:var(--c)}
+.line>i{position:absolute;inset-block:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--info);box-shadow:0 0 0 1px var(--tile)}
+/* Hours nobody knows are not hours closed. */
+.line.none{border:1px dashed var(--sub);background:none}
+.act{align-items:center;justify-content:center;gap:8px;padding:10px 12px;font-weight:500;line-height:18px;text-align:center;color:color-mix(in srgb,var(--info) 55%,var(--ink))}
+.act span{min-width:0;overflow-wrap:anywhere}
+.act.on{--c:var(--warn);color:color-mix(in srgb,var(--warn) 55%,var(--ink))}
+.act[data-hot]{box-shadow:inset 0 0 0 1.5px var(--info)}
+a{color:color-mix(in srgb,var(--info) 65%,var(--ink));text-decoration:none}a:not(.act):hover{text-decoration:underline}
+.foot{display:flex;align-items:flex-start;gap:8px;padding:2px 4px;font-size:12px;line-height:16px;color:var(--sub)}
+.foot .icon{flex:none;width:16px;height:16px}
+
+/* One pharmacy, in a popup at the top of the card. */
+.backdrop{position:absolute;inset:0;z-index:9;display:flex;align-items:flex-start;justify-content:center;padding-top:var(--pop-top,10px);background:#0006}
+.modal{display:flex;flex-direction:column;gap:12px;width:min(94%,400px);max-height:min(calc(100% - 20px),calc(100dvh - 76px));overflow:auto;padding:14px;border-radius:14px;background:var(--card-background-color,#fff);box-shadow:0 8px 30px #00000059}
+.dark .modal{background:var(--card-background-color,#1c1c1c)}
+.mhead{display:flex;align-items:center;gap:12px}.mhead>div{flex:1;min-width:0}
+.mhead h3{margin:0;font-size:16px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}.mhead small{display:block;overflow-wrap:anywhere}
+.ci{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--ct);background:color-mix(in srgb,var(--c) 17%,transparent)}
+.ci .icon{width:20px;height:20px}
+.close{flex:none;align-self:flex-start;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--sub);box-shadow:inset 0 0 0 1px var(--line)}
+.close:hover{color:var(--ink);background:color-mix(in srgb,var(--sub) 12%,transparent)}.close .icon{width:16px;height:16px}
+.state{font-size:20px;font-weight:700;line-height:26px;color:var(--ct)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts>*{flex:1 1 110px;width:auto}
+
 /* The hours of the week, a line a day. */
-details p{margin:8px 0}
-.week{display:flex;flex-direction:column;margin:8px 0;padding:6px 2px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.week{display:flex;flex-direction:column;padding:6px 2px;border-radius:10px;background:var(--tile)}
 .wd{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2px 10px;align-items:baseline;padding:5px 10px;border-radius:8px;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}
-.wd>span:first-child::first-letter{text-transform:uppercase}
 .wd>span:first-child{display:block}
-.wd.today{font-weight:700;background:color-mix(in srgb,var(--info-color,#1e88e5) 12%,transparent)}
+.wd>span:first-child::first-letter{text-transform:uppercase}
+.wd.today{font-weight:700;background:color-mix(in srgb,var(--info) 12%,transparent)}
 .wd.none .h{color:var(--sub)}
 .wd .h{display:flex;flex-wrap:wrap;gap:0 14px}.wd .h>span{white-space:nowrap}
-.wd .why{grid-column:1/-1;font-size:12px;line-height:16px;font-weight:500;color:color-mix(in srgb,var(--warning-color,#ffa600) 55%,var(--ink))}
+.wd .why{grid-column:1/-1;font-size:12px;line-height:16px;font-weight:500;color:color-mix(in srgb,var(--warn) 55%,var(--ink))}
 @container(max-width:279px){.wd{grid-template-columns:minmax(0,1fr)}.wd .h>span{white-space:normal}}
+
 /* The crosses beat while a pharmacy is open. Their glow is only there while they do. */
 .glow{opacity:0}.cross{transform-origin:278.5px 29px}.cross.small{transform-origin:354px 50px}
 @media (prefers-reduced-motion: no-preference) {

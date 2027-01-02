@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.4.0 - 2027-01-02
+
+### Features
+- **The hours of the day on a bar** for each pharmacy, lunch break included, with the time it is. A dashed bar when its hours are not known.
+- **Details in a popup** at a tap, instead of unfolding in the list: closed by its button, Escape or a click elsewhere.
+- **Directions**: a button opens the route in Google Maps, instead of the map of OpenStreetMap.
+- The header of both cards says how many pharmacies are open, the nearest open one and until when.
+- The filters are buttons with their counts. The list shows five pharmacies and a button for the others, instead of scrolling inside the card.
+- The cards follow the font and the tile colour of the Home Assistant theme.
+
+### Bug fixes
+- The cards are drawn again only when their pharmacies or the minute change, no longer at each change in the house, and in place: the header is not built again.
+- With `illustration: false`, a page scrolled to its end no longer moves up every minute.
+- On iPhone and iPad, a tap anywhere outside the card closes what is open.
+
 ## 1.3.0 - 2027-01-01
 
 ### Features
