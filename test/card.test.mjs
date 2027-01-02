@@ -7,8 +7,20 @@ const source=readFileSync(dir+"pharmacies-france-card.js","utf8");
 test("all split languages have the English keys",()=>{
  const files=readdirSync(dir).filter(x=>x.endsWith(".json"));
  assert.equal(files.length,21);
- const keys=path=>Object.keys(JSON.parse(readFileSync(path,"utf8"))).sort();
- for(const path of files)assert.deepEqual(keys(dir+path),keys("src/en.json"));
+ const read=path=>JSON.parse(readFileSync(path,"utf8"));
+ const keys=table=>Object.keys(table).filter(k=>!k.startsWith("n_open_")).sort();
+ const holes=text=>(text.match(/\{\w+\}/g)||[]).join();
+ const en=read("src/en.json");
+ for(const path of files){
+  const table=read(dir+path);
+  assert.deepEqual(keys(table),keys(en),path);
+  for(const key of keys(en))assert.equal(holes(table[key]),holes(en[key]),`${path} ${key}`);
+  for(const form of new Intl.PluralRules(path.slice(0,-5)).resolvedOptions().pluralCategories){
+   // The same as the others in some languages
+   if(form==="one"&&!table.n_open_one)continue;
+   assert.match(table["n_open_"+form]??"",/\{n\}/,`${path} ${form}`);
+  }
+ }
 });
 test("charter, same content, redraw and scroll",()=>{
  const types=new Map();
@@ -44,24 +56,36 @@ test("the folded mini card keeps the illustrated header, its pill and its ground
   return article.html;
  };
  const html=draw([{id:"1",name:"Test pharmacy",km:.31,status:"open",next_change:"2030-01-08T19:30:00+01:00"}]);
- for(const part of ['class="scene"','class="strip"','class="badge"',"s-ok","Test pharmacy","0.31 km","Open · until Tue","aria-expanded"])assert.ok(html.includes(part),part);
+ for(const part of ['class="scene"','class="strip"','class="badge"',"s-ok","Test pharmacy","Closes Jan 8","1 open","aria-expanded"])assert.ok(html.includes(part),part);
  assert.ok(!html.includes("<section>"));
+ assert.ok(draw([{id:"1",name:"Test",km:1,status:"closed"}],{},{"sensor.demo":{state:"closed",attributes:{locations:[{id:"1",name:"Test",km:1,status:"closed"}]}}}).includes("All closed"));
  assert.ok(!/ d="(undefined)?"/.test(html));
  assert.ok(draw([{id:"1",name:"Test",km:1,status:null}]).includes("s-idle"));
  assert.ok(draw([{id:"1",name:"Test",km:1,status:null,holiday:true}]).includes("Public holiday · hours not published"));
- const unfold=rows=>{
+ const unfold=(rows,opened)=>{
   const el=new (types.get("pharmacies-france-card"))();
   el.setConfig({entity:"sensor.demo"});
   el.hass={language:"en",states:{"sensor.demo":{state:"open",attributes:{locations:rows}}}};
+  if(opened)el.detail=opened,el.render();
   return article.html;
  };
- const hours=unfold([{id:"1",name:"Test",km:1,status:"open",hours:"Mo-Fr 09:00-12:30",week:[{date:"2026-12-31",hours:[["09:00","12:30"]]},{date:"2027-01-01",hours:[],holiday:true,unsure:true},{date:"2027-01-02",hours:[]},{date:"2027-01-03",hours:[["00:00","24:00"]]}]}]);
+ const hours=unfold([{id:"1",name:"Test",km:1,status:"open",hours:"Mo-Fr 09:00-12:30",week:[{date:"2026-12-31",hours:[["09:00","12:30"]]},{date:"2027-01-01",hours:[],holiday:true,unsure:true},{date:"2027-01-02",hours:[]},{date:"2027-01-03",hours:[["00:00","24:00"]]}]}],"1");
  for(const part of ["Today","9:00","12:30","Friday, Jan 1","Public holiday · hours not published","Saturday","Closed","Open 24 hours"])assert.ok(hours.includes(part),part);
  assert.ok(!hours.includes("Mo-Fr"));
- assert.ok(unfold([{id:"1",name:"Test",km:1,hours:"on request",week:null}]).includes("on request"));
- const above=html=>{assert.equal(html.split("pharmacie-de-garde.ameli.fr").length,2);return html.indexOf("pharmacie-de-garde.ameli.fr")<html.indexOf("<details")};
+ assert.ok(unfold([{id:"1",name:"Test",km:1,hours:"on request",week:null}],"1").includes("on request"));
+ const above=html=>{assert.equal(html.split("pharmacie-de-garde.ameli.fr").length,2);return html.indexOf("pharmacie-de-garde.ameli.fr")<html.indexOf('data-action="open"')};
  assert.ok(above(unfold([{id:"1",name:"Test",km:1,status:"closed"}])));
  assert.ok(!above(unfold([{id:"1",name:"Test",km:1,status:"open"}])));
+ const place={id:"1",name:"Test",km:.45,status:"open",lat:48.1,lon:-1.6};
+ assert.ok(unfold([place],"1").includes('href="https://www.google.com/maps/dir/?api=1&amp;destination=48.1,-1.6"'));
+ for(const wrong of [{lat:null},{lon:"x"},{lat:undefined}])assert.ok(!unfold([{...place,...wrong}],"1").includes("maps/dir"));
+ assert.ok(unfold([place]).includes("450 m"));
+ assert.ok(!unfold([{...place,website:"javascript:alert(1)",phone:"<b>"}],"1").includes("javascript:"));
+ // Hours nobody knows have no bar of their own
+ assert.ok(unfold([{id:"1",name:"Test",km:1,status:null}]).includes('class="line none"'));
+ const many=unfold(Array.from({length:12},(_,i)=>({id:String(i),name:"Test",km:i,status:null})));
+ assert.equal(many.split('data-action="open"').length,6);
+ assert.ok(many.includes("Show the others · 7"));
  const gone=draw([],{},{});
  for(const part of ["s-alert","Entity not found","sensor.demo"])assert.ok(gone.includes(part),part);
  assert.ok(!draw([],{illustration:false}).includes('class="scene"'));
